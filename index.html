@@ -409,12 +409,7 @@ kbd{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(-
 .pbar{width:100%;border-radius:12px 12px 0 0;background:var(--brand);color:var(--onbrand);margin-top:8px;display:flex;flex-direction:column;justify-content:flex-start;padding:10px;font-weight:700;font-size:13px}.pbar span{font-size:26px;line-height:1}
 .pod.p1{order:2}.pod.p1 .pbar{height:120px;background:var(--gold);color:#1b1300}.pod.p2{order:1}.pod.p2 .pbar{height:88px}.pod.p3{order:3}.pod.p3 .pbar{height:66px;opacity:.85}
 .sugg{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--goldbg);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:18px;padding:16px 20px;margin:22px 0 4px}.sugg h3{font-size:18px}
-#attract{position:fixed;inset:0;z-index:80;background:#0b1a40;color:#fff;display:grid;place-items:center;cursor:pointer;padding:30px}
-.attr-in{display:grid;grid-template-columns:minmax(180px,320px) minmax(0,520px);gap:44px;align-items:center;animation:pgIn .6s ease}
-.attr-in img{width:100%;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}.attr-in .wd{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
-.attr-in h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:10px 0}.attr-in p{font-size:20px;opacity:.85;margin:0 0 30px}.attr-cta{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:12px 20px;font-weight:600;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{background:rgba(224,165,38,.35)}}
-@media (max-width:700px){.attr-in{grid-template-columns:1fr;text-align:center}.attr-in img{max-width:200px;margin:0 auto}}
 /* spine labels (A4, 3 × 7 labels of 63.5 × 38.1 mm) */
 #printArea{display:none}
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff}
@@ -426,7 +421,7 @@ kbd{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(-
 
 /* ============ 2.3 design ============ */
 /* signature serif for headings, titles and big numbers */
-h1,h2,#pageTitle,.sect,.welcome h2,.khero h2,.spot h2,.bd h2,.prof h2,.attr-in h2,.stats b,.kpi b,.bbody .t,.minibook .t,.tile .t,.rh h2,.panel h3,.lc-name,.wr-big,.wr-title{font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.01em}
+h1,h2,#pageTitle,.sect,.welcome h2,.khero h2,.spot h2,.bd h2,.prof h2,.stats b,.kpi b,.bbody .t,.minibook .t,.tile .t,.rh h2,.panel h3,.lc-name,.wr-big,.wr-title{font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.01em}
 .panel h3{font-weight:700}.stats b,.kpi b{font-weight:700}
 /* refined dark mode details */
 :root[data-theme="dark"] #side nav button[aria-selected=true]{background:rgba(232,181,69,.14);color:#f3c766}
@@ -463,12 +458,6 @@ dialog[open]{animation:dlgGrow .22s cubic-bezier(.2,.8,.2,1)}
 .b-wide{grid-column:span 4}.b-half{grid-column:span 2}
 @media (max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-hero{grid-column:span 2;grid-row:auto}.b-wide{grid-column:span 2}.b-half{grid-column:span 2}}
 @media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-hero,.b-wide,.b-half{grid-column:auto}}
-/* live ticker */
-.ticker{position:relative;z-index:1;overflow:hidden;border-top:1px solid rgba(255,255,255,.18);margin-top:16px;padding-top:10px;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ticker .tk{display:inline-flex;gap:28px;animation:tick 40s linear infinite;padding-left:100%}.ticker:hover .tk{animation-play-state:paused}
-.ticker .tk span{font-size:13px;opacity:.92}.ticker .tk b{color:#f3c766;font-weight:700}
-@keyframes tick{to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.ticker .tk{padding-left:0;animation:none}}
 /* today timeline */
 .tline{position:relative;height:96px;margin:6px 6px 0}
 .tline .ax{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--line);border-radius:2px}
@@ -513,9 +502,6 @@ dialog.amb .bd h2{color:color-mix(in srgb,var(--amb,#14337a) 55%,var(--ink))}
 #wall .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 #wall .wgrid button{border:0;padding:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden;aspect-ratio:2/3;transition:transform .15s,box-shadow .15s}
 #wall .wgrid button:hover{transform:scale(1.06);box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2}#wall .wgrid .cov{width:100%;height:100%;border-radius:0;border:0;display:block}
-/* colour search */
-.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px}.swatches .s{font-size:13px;margin-right:4px}
-.sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--surf);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--brand)}
 /* reader card */
 .lcard{border-radius:20px;padding:20px 22px;color:#fff;background:radial-gradient(circle at 85% 15%,rgba(224,165,38,.35),transparent 40%),linear-gradient(130deg,#0d2766,#14337a 55%,#1d4499);box-shadow:var(--shadow-hi);position:relative;overflow:hidden;margin-bottom:16px}
 .lcard::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:26px solid rgba(255,255,255,.06)}
@@ -569,9 +555,6 @@ body.season-ram .welcome,body.season-ram .khero{background:radial-gradient(circl
  body.inapp:not(.nosider) #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .selbar{bottom:68px}}
 .b-hero .qa{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;margin-top:14px}.b-hero .qa .b{padding:9px 13px}
-.ticker .tk{padding-left:0;animation-name:tick2}@keyframes tick2{to{transform:translateX(-50%)}}
-.ticker .tk>span{flex:none}
-.ticker .tk{padding-right:28px}
 .b-hero{flex-wrap:nowrap!important}.b-hero>div{flex:none;min-width:0}.b-hero .qa{align-items:center}
 dialog.amb .ambbg.flat{filter:none;opacity:.1;transform:none}
 @media (max-width:560px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.b-hero,.b-wide,.b-half{grid-column:span 2}.b-tile{min-height:0;padding:12px}.b-tile b{font-size:26px}.b-tile .si{width:32px;height:32px}.b-hero .today b{font-size:32px}}
@@ -629,7 +612,6 @@ dialog.amb .ambbg.flat{filter:none;opacity:.1;transform:none}
 <dialog id="cdlg"></dialog>
 <dialog id="kdlg" class="kdlg" aria-label="Search everything"></dialog>
 <div id="printArea" aria-hidden="true"></div>
-<div id="attract" class="hide" aria-hidden="true"></div>
 <div id="wall" class="hide" role="dialog" aria-label="Cover wall"></div>
 <nav id="bnav" aria-label="Quick menu">
  <button type="button" data-tab="dash"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span>Home</span></button>
@@ -646,7 +628,7 @@ dialog.amb .ambbg.flat{filter:none;opacity:.1;transform:none}
 import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,createUserWithEmailAndPassword,multiFactor,TotpMultiFactorGenerator,getMultiFactorResolver,sendEmailVerification,reload,reauthenticateWithCredential,EmailAuthProvider,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,collection,doc,setDoc,deleteDoc,onSnapshot,writeBatch,getDoc,getDocs,query,orderBy,limit,where,updateDoc,runTransaction,increment,terminate,clearIndexedDbPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,collection,doc,setDoc,deleteDoc,onSnapshot,writeBatch,getDoc,getDocs,query,orderBy,limit,where,updateDoc,runTransaction,increment,deleteField,terminate,clearIndexedDbPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const IC={"dash":"M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z","book":"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5","users":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75","desk":"M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12","clock":"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2","inbox":"M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z","chart":"M3 3v18h18M8 17v-6M13 17V7M18 17v-4","activity":"M22 12h-4l-3 9L9 3l-3 9H2","shield":"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z","gear":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z","bell":"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0","menu":"M3 6h18M3 12h18M3 18h18","chevL":"M15 18l-6-6 6-6","chevR":"M9 18l6-6-6-6","search":"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35","plus":"M12 5v14M5 12h14","scan":"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8","grid":"M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z","list":"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01","check":"M20 6L9 17l-5-5","alert":"M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z","logout":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9","moon":"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z","sun":"M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z","id":"M3 5h18v14H3zM7 15h4M7 11h2M16 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z","upload":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12","mail":"M4 4h16v16H4zM22 6l-10 7L2 6","edit":"M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z","ret":"M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3","lend":"M5 12h14M12 5l7 7-7 7","star":"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z","x":"M18 6L6 18M6 6l12 12","cal":"M3 4h18v18H3zM16 2v4M8 2v4M3 10h18","user":"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z","refresh":"M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15","trash":"M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2","info":"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01","bulb":"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z","file":"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"};
 const ico=(n,c)=>`<svg class="i${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||""}"/></svg>`;
@@ -667,8 +649,8 @@ const REQUIRE_2FA=true;
 const APP_CHECK_SITE_KEY="";
 /* ========================================================================================= */
 
-const APP={version:"2.3.0",released:"17 November 2026",firebase:"10.12.2",sheetjs:"0.20.3",zxing:"0.21.3",tesseract:"5.1.1",qr:"qrcode-generator 1.4.4",rules:"2.3.0 (17 November 2026)",issuer:"IPHS Library"};
-const CHANGES=["2.3.0: New look. Serif headings, a deeper dark mode with gold, a bento dashboard with a live ticker and a timeline of today, a school map of reading by class, Library Wrapped (a slideshow of the month or year), a bookshelf view and cover wall, 3D covers, book pages tinted by their cover, each book's journey, reader cards with medals and a reading passport, student avatars, a reading forest and colour search on the kiosk, seasonal themes, sound at the desk, larger text and high contrast, smarter messages and a bottom bar on phones.","2.2.1: Stock-taking removed.","2.2.0: Class period mode, due dates that skip weekends and holidays, accession numbers with barcode spine labels and the accession register, online catalogue for phones, Ctrl+K search, automatic book covers, genre colours, new analytics (reading calendar, class reading race, genre map, year-on-year, on-time goal), a new kiosk with Book of the week, and full student history.","2.1.1: much better barcode scanning on laptops and webcams, a guide box, “Take a photo instead”, and typing the ISBN by hand.","New design: sidebar menu that can be collapsed (and slides out on phones), welcome dashboard, grid view for books, student profiles, step-by-step Borrow & Return, notification centre, activity log table with date filters.","Students tab (was Borrowers), settings behind the gear icon, light and dark mode switch.","Interactive dashboard with charts.","Two-step sign-in with an authenticator app, automatic sign-out when idle, strong passwords.","School ID card scanning by GR No., and filling in a new student from a photo of their card.","Reports: monthly report, overdue list by grade, collection insights, top readers and badges, Excel export.","Kiosk: new arrivals, most popular, top readers, suggestions, reviews and recommendations, without showing who borrowed what.","Overdue notices, editable message templates, weekly summary email, optional server sending.","Bulk edit, backup, academic year rollover, Genre, Shelf, Mobile and Staff columns in imports, option to hide student names from read-only accounts."];
+const APP={version:"2.3.1",released:"29 November 2026",firebase:"10.12.2",sheetjs:"0.20.3",zxing:"0.21.3",tesseract:"5.1.1",qr:"qrcode-generator 1.4.4",rules:"2.3.1 (29 November 2026)",issuer:"IPHS Library"};
+const CHANGES=["2.3.1: Made ready for school use. Only librarians set avatars; student names on the kiosk are off unless switched on; the public online catalogue, student mobile numbers, colour search, the dashboard ticker, the kiosk slideshow and the weekly email summary were removed.","2.3.0: New look. Serif headings, a deeper dark mode with gold, a bento dashboard with a live ticker and a timeline of today, a school map of reading by class, Library Wrapped (a slideshow of the month or year), a bookshelf view and cover wall, 3D covers, book pages tinted by their cover, each book's journey, reader cards with medals and a reading passport, student avatars, a reading forest and colour search on the kiosk, seasonal themes, sound at the desk, larger text and high contrast, smarter messages and a bottom bar on phones.","2.2.1: Stock-taking removed.","2.2.0: Class period mode, due dates that skip weekends and holidays, accession numbers with barcode spine labels and the accession register, online catalogue for phones, Ctrl+K search, automatic book covers, genre colours, new analytics (reading calendar, class reading race, genre map, year-on-year, on-time goal), a new kiosk with Book of the week, and full student history.","2.1.1: much better barcode scanning on laptops and webcams, a guide box, “Take a photo instead”, and typing the ISBN by hand.","New design: sidebar menu that can be collapsed (and slides out on phones), welcome dashboard, grid view for books, student profiles, step-by-step Borrow & Return, notification centre, activity log table with date filters.","Students tab (was Borrowers), settings behind the gear icon, light and dark mode switch.","Interactive dashboard with charts.","Two-step sign-in with an authenticator app, automatic sign-out when idle, strong passwords.","School ID card scanning by GR No., and filling in a new student from a photo of their card.","Reports: monthly report, overdue list by grade, collection insights, top readers and badges, Excel export.","Kiosk: new arrivals, most popular, top readers, suggestions, reviews and recommendations, without showing who borrowed what.","Overdue notices, editable message templates, weekly summary email, optional server sending.","Bulk edit, backup, academic year rollover, Genre, Shelf, Mobile and Staff columns in imports, option to hide student names from read-only accounts."];
 
 let S={books:[],students:[],logs:[],users:[],holds:[],sugg:[],stats:{},pub:null,ready:{}},CAT=new Map();
 let tab="dash",q="",sq="",lq="",kq="",kg="",filt="all",logF="all",showArch=false,unsubs=[],db,auth,me=null,limitedMode=false;
@@ -723,12 +705,12 @@ const RL={admin:"Administrator",staff:"Librarian",viewer:"Read-only",kiosk:"Kios
 const role=()=>me?.role||"viewer",isAdmin=()=>role()==="admin",canEdit=()=>["admin","staff"].includes(role()),isKiosk=()=>role()==="kiosk";
 const TPL_REMIND="Hello {name}, this is a reminder from the school library. {count_text} due soon: {books}. Please return {it_them} on time. Thank you.";
 const TPL_OVERDUE="Hello {name}, this is a reminder from the school library. {count_text} overdue: {books}. Please return {it_them} as soon as you can. Thank you.";
-const ST0={maxLoans:3,maxLoansStaff:5,loanDays:14,remindDays:2,maxRenewals:2,renewDays:7,autoEmail:false,overdueAfter:3,weeklyOn:false,serverSends:false,idleMinutes:15,hideNamesFromViewer:false,showReadersOnKiosk:true,yearStartMonth:4,badgeBronze:5,badgeSilver:10,badgeGold:20,finalGrade:"XII",weekend:[6,0],holidays:[],onTimeGoal:90,accPrefix:"",publicCatalog:false,seasonal:true,ramadanFrom:"",ramadanTo:"",
- ejService:"",ejTemplate:"",ejKey:"",tplRemind:TPL_REMIND,tplOverdue:TPL_OVERDUE,weeklyTo:""};
-const EMAIL_KEYS=["ejService","ejTemplate","ejKey","tplRemind","tplOverdue","weeklyTo"];
+const ST0={maxLoans:3,maxLoansStaff:5,loanDays:14,remindDays:2,maxRenewals:2,renewDays:7,autoEmail:false,overdueAfter:3,serverSends:false,idleMinutes:15,hideNamesFromViewer:false,showReadersOnKiosk:false,yearStartMonth:4,badgeBronze:5,badgeSilver:10,badgeGold:20,finalGrade:"XII",weekend:[6,0],holidays:[],onTimeGoal:90,accPrefix:"",seasonal:true,ramadanFrom:"",ramadanTo:"",
+ ejService:"",ejTemplate:"",ejKey:"",tplRemind:TPL_REMIND,tplOverdue:TPL_OVERDUE};
+const EMAIL_KEYS=["ejService","ejTemplate","ejKey","tplRemind","tplOverdue"];
 let ST={...ST0},STa={},STe={};
 const mergeST=()=>{const a={...STa};EMAIL_KEYS.forEach(k=>delete a[k]);ST={...ST0,...a,...STe}};
-const isPub=()=>role()==="public";
+const isPub=()=>false; /* the public online catalogue was removed in 2.3.1 */
 const limited=()=>isKiosk()||isPub()||(role()==="viewer"&&!!ST.hideNamesFromViewer);
 
 /* ---------- books, copies, students ---------- */
@@ -847,10 +829,10 @@ async function showGate(u){showView("gate");const g=gateEl;
 
 /* ----- automatic sign-out for staff, and kiosk reset ----- */
 let lastAct=Date.now(),idleTimer=null,idleWarned=false;
-const touch=()=>{lastAct=Date.now();idleWarned=false;hideAttract()};
+const touch=()=>{lastAct=Date.now();idleWarned=false};
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
 function startIdle(){stopIdle();touch();idleTimer=setInterval(()=>{const idle=Date.now()-lastAct;
- if(isKiosk()){if(idle>60000&&(kq||kg||dlg.open||scrollY>0)){if(dlg.open)closeDlg();kq="";kg="";scrollTo(0,0);render();lastAct=Date.now()-61000}if(idle>90000&&$("#attract").classList.contains("hide")&&!kq&&!kg)showAttract();return}
+ if(isKiosk()){if(idle>60000&&(kq||kg||dlg.open||scrollY>0)){if(dlg.open)closeDlg();kq="";kg="";scrollTo(0,0);render();lastAct=Date.now()-61000}return}
  const lim=num(ST.idleMinutes)*60000;if(!lim)return;
  if(idle>lim){stopIdle();doSignOut("You were signed out after "+ST.idleMinutes+" minutes without activity.")}
  else if(idle>lim-60000&&!idleWarned){idleWarned=true;toast("You will be signed out in 1 minute unless you use the app.",true)}},5000)}
@@ -910,7 +892,7 @@ let syncT=null,syncing=false;
 const schedSync=()=>{if(!canEdit()||limitedMode)return;clearTimeout(syncT);syncT=setTimeout(runSync,2500)};
 function alsoMap(){const co=new Map();active().concat(S.students.filter(s=>s.archived)).forEach(s=>{const r=[...new Set(s.reads||[])].slice(-30);for(let i=0;i<r.length;i++)for(let j=0;j<r.length;j++)if(i!==j){let m=co.get(r[i]);if(!m)co.set(r[i],m=new Map());m.set(r[j],(m.get(r[j])||0)+1)}});
  const out={};co.forEach((m,k)=>{const top=[...m].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([r])=>r);if(top.length)out[k]=top});return out}
-const catDoc=(b,also)=>({id:b.id,root:root(b),title:b.title||"",author:b.author||"",genre:b.genre||"",shelf:b.shelf||"",isbn:b.isbn||"",cover:b.cover&&String(b.cover).length<150000?b.cover:"",out:!!b.loan,state:b.state||"",addedAt:b.addedAt||0,borrows:num(b.borrows),rSum:num(b.rSum),rN:num(b.rN),cc:/^#[0-9a-f]{6}$/.test(b.cc||"")?b.cc:"",reviews:(b.reviews||[]).slice(-6).map(r=>({r:num(r.r),t:String(r.t||"").slice(0,200),g:String(r.g||"")})),also:also[root(b)]||[]});
+const catDoc=(b,also)=>({id:b.id,root:root(b),title:b.title||"",author:b.author||"",genre:b.genre||"",shelf:b.shelf||"",isbn:b.isbn||"",cover:b.cover&&String(b.cover).length<150000?b.cover:"",out:!!b.loan,state:b.state||"",addedAt:b.addedAt||0,borrows:num(b.borrows),rSum:num(b.rSum),rN:num(b.rN),reviews:(b.reviews||[]).slice(-6).map(r=>({r:num(r.r),t:String(r.t||"").slice(0,200),g:String(r.g||"")})),also:also[root(b)]||[]});
 function publicStats(){const now=Date.now(),k=mKey(now),m=S.stats[k]||{},ys=mKey(yearStart());
  const forest={};Array.from({length:12},(_,i)=>mAdd(ys,i)).filter(x=>x<=k).forEach(x=>Object.entries((S.stats[x]||{}).byGrade||{}).forEach(([g,n])=>{if(g&&g!=="No grade")forest[g]=(forest[g]||0)+num(n)}));
  if(!ST.showReadersOnKiosk)return{readers:false,month:k,forest};
@@ -925,8 +907,7 @@ async function runSync(){if(syncing||!canEdit()||limitedMode||!S.books.length&&!
   const pub=publicStats(),oldPub=S.pub?{...S.pub}:null;if(oldPub)delete oldPub.at;
   if(!oldPub||stable(oldPub)!==stable(pub))ops.push(w=>w.set(doc(db,"stats","public"),{...pub,at:Date.now()}));
   if(ops.length)await commitBatches(ops)}
- finally{syncing=false}
- if(!ccAuto){ccAuto=true;setTimeout(()=>fillColours(false),25000)}}
+ finally{syncing=false}}
 
 /* ================= SCREEN ================= */
 const dlg=$("#dlg");
@@ -955,7 +936,7 @@ function renderView(){
 const alertHtml=()=>{const late=S.books.filter(isLate).length;return late&&!limitedMode?`<div class="alert">${ico("alert")}<span><b>${plural(late,"book")} ${late>1?"are":"is"} overdue.</b> Students have been waiting to hear from the library.</span><button class="b" data-act="reminders">${ico("mail")}Open reminders</button></div>`:""};
 
 /* one click handler for the whole app */
-const EDIT_ACTS=["findcolours","clscan","blabels","reglabels","findcovers","dkgo","dkrenew","dkstu","dkbook","dkscan","desklend","addbook","import","editbook","borrow","return","addstu","impstu","editstu","selmode","blend","bret","bdel","bedit","renew","holdlend","holdcancel","sugstat","rmrev","cardstu"];
+const EDIT_ACTS=["clscan","blabels","reglabels","findcovers","dkgo","dkrenew","dkstu","dkbook","dkscan","desklend","addbook","import","editbook","borrow","return","addstu","impstu","editstu","selmode","blend","bret","bdel","bedit","renew","holdlend","holdcancel","sugstat","rmrev","cardstu"];
 const ADMIN_ACTS=["assignacc","holadd","holrm","savest","backup","rollover","rebuild","rebuildcat","adduser","edituser"];
 document.addEventListener("click",e=>{if(!me)return;
  const t=e.target.closest("[data-tab]");if(t){tab=t.dataset.tab;selMode=false;sel.clear();document.body.classList.remove("side-open");scrollTo(0,0);render();return}
@@ -969,7 +950,7 @@ document.addEventListener("click",e=>{if(!me)return;
  if(ADMIN_ACTS.includes(act)&&!isAdmin()){toast("Only an administrator can do this.");return}
  const A={addbook:()=>bookForm(),import:()=>importDlg(),editbook:()=>bookForm(S.books.find(b=>b.id===id)),borrow:()=>lend(id),return:()=>giveBack(id),
   addstu:()=>stuForm(),cardstu:()=>stuForm(null,true),impstu:()=>importStudentsDlg(),editstu:()=>stuForm(stu(id)),photos:()=>photoView(id),reminders:()=>remindersDlg(),similar:()=>similarDlg(id),detail:()=>detailsDlg(id),hold:()=>holdDlg(id),holdlend:()=>holdLend(id),holdcancel:()=>holdCancel(id),renew:()=>renew(id),
-  idscan:()=>idScanPick(),idsearch:()=>idScanSearch(),savest:()=>saveSettings(),sendrem:()=>sendReminders(true),sendweek:()=>sendWeekly(true),
+  idscan:()=>idScanPick(),idsearch:()=>idScanSearch(),savest:()=>saveSettings(),sendrem:()=>sendReminders(true),
   bhist:()=>histDlg("History: "+(S.books.find(b=>b.id===id)?.title||""),l=>l.bid===id),shist:()=>stuProfile(id),profile:()=>stuProfile(id),gotab:()=>{tab=a.dataset.v;render()},bview:()=>{bView=a.dataset.v;try{localStorage.setItem("lib-bview",bView)}catch(e){}render()},
   dkmode:()=>{deskReset(a.dataset.v);render()},dkstu:()=>{desk.sid=id;desk.sq="";render()},dkbook:()=>{desk.bid=id;desk.bq="";render()},dkclr:()=>{if(a.dataset.v==="stu")desk.sid="";else desk.bid="";render()},dkrate:()=>{const n=+a.dataset.v;desk.rating=desk.rating===n?0:n;render()},dkscan:()=>deskScan(a.dataset.v),dkgo:()=>deskGo(),dkrenew:()=>deskRenew(),dknext:()=>{deskReset();render()},dksame:()=>{const sid=desk.done?.sid;deskReset("lend");desk.sid=sid||"";render()},desklend:()=>{closeDlg();deskReset("lend");desk.sid=id;tab="desk";render()},deskret:()=>{closeDlg();deskReset("ret");desk.bid=id;tab="desk";render()},adduser:()=>userForm(),edituser:()=>userForm(S.users.find(u=>u.id===id)),
   selmode:()=>{selMode=true;sel.clear();render()},selexit:()=>{selMode=false;sel.clear();render()},selall:()=>{shownIds.forEach(i=>sel.add(i));render()},
@@ -980,9 +961,9 @@ document.addEventListener("click",e=>{if(!me)return;
   odgrade:()=>{tab="reports";rTab="overdue";odG=a.dataset.v;render()},print:()=>print(),xl:()=>exportReport(a.dataset.v),expall:()=>exportAll(),
   clscan:()=>{if(a.dataset.v==="id"){idScan=true;scan(c=>{idScan=false;classCode(c)})}else scan(c=>classCode(c))},clclr:()=>{desk.sid="";render()},
   blabels:()=>printLabels(selBooks()),reglabels:()=>printLabels(RX.register?.books||[]),assignacc:()=>assignAcc(),findcovers:()=>fillCovers(true),
-  holadd:()=>{holEdit=holEdit||clean(ST.holidays||[]);holEdit.push({from:"",to:"",name:""});render()},holrm:()=>{holEdit=holEdit||clean(ST.holidays||[]);holEdit.splice(+a.dataset.i,1);render()},copylink:()=>{(navigator.clipboard?navigator.clipboard.writeText(pubLink()):Promise.reject()).then(()=>toast("Link copied."),()=>toast("Copy the link from the box."))},
+  holadd:()=>{holEdit=holEdit||clean(ST.holidays||[]);holEdit.push({from:"",to:"",name:""});render()},holrm:()=>{holEdit=holEdit||clean(ST.holidays||[]);holEdit.splice(+a.dataset.i,1);render()},
   wrp:()=>{wrP=a.dataset.v;wrI=0;render()},wrgo:()=>{wrI=Math.max(0,Math.min(WR.length-1,wrI+ +a.dataset.v));wrShow()},wrfull:()=>{const w=$("#wr");w?.requestFullscreen?.().then(()=>w.focus()).catch(()=>toast("Full screen isn't available in this browser."))},
-  wall:()=>coverWall(),kavatar:()=>avatarDlg(),ktext:()=>{const on=!document.body.classList.contains("kiosk-lg");document.body.classList.toggle("kiosk-lg",on);setPref("lib-ktext",on?"1":"");render()},kc:()=>{kc=kc===+a.dataset.v?-1:+a.dataset.v;render()},findcolours:()=>fillColours(true),
+  wall:()=>coverWall(),ktext:()=>{const on=!document.body.classList.contains("kiosk-lg");document.body.classList.toggle("kiosk-lg",on);setPref("lib-ktext",on?"1":"");render()},purgemob:async()=>{const L=S.students.filter(x=>x.mobile);if(!L.length||!isAdmin())return;if(!await ask(`Delete the mobile numbers from ${plural(L.length,"student record")}? This cannot be undone.`,{title:"Delete mobile numbers",ok:"Delete",danger:true}))return;try{await commitBatches(L.map(x=>w=>w.update(doc(db,"students",x.id),{mobile:deleteField()})));addLog({type:"settings",note:"Deleted stored mobile numbers ("+L.length+")"});toast(plural(L.length,"mobile number")+" deleted.")}catch(e){fail(e)}},
   scanfind:()=>scan(code=>{const b=findByCode(code)[0];if(b){q=b.acc&&b.acc.toUpperCase()===String(code).toUpperCase()?b.acc:code;render();toast("Found: "+b.title)}else if(canEdit()){toast("No book with barcode "+code+". Add it first.");bookForm(null,code)}else toast("No book with barcode "+code+".")})};
  A[act]?.()});
 document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t.matches&&t.matches("[role=button][data-act]")){e.preventDefault();t.click()}});
@@ -1149,7 +1130,7 @@ ${sim.length?`<label>More in this genre</label>${sim.slice(0,6).map(x=>`<div cla
 ${lim?"":`<label>This book's journey</label><div id="bj"><div class="note">Loading…</div></div>`}
 </div></div>
 <div class="row">${canEdit()&&!lim?`${b.loan?`<button class="b alt" data-act="deskret" data-id="${esc(b.id)}">${ico("ret")}Return</button>${canRenew(b)?`<button class="b alt" data-act="renew" data-id="${esc(b.id)}">Renew</button>`:""}`:b.state?"":`<button class="b" data-act="borrow" data-id="${esc(b.id)}">${ico("lend")}Lend</button>`}<button class="b alt" data-act="editbook" data-id="${esc(b.id)}">${ico("edit")}Edit</button><button class="b alt" data-act="bhist" data-id="${esc(b.id)}">History</button>`:""}${canHold(b)?`<button class="b alt" data-act="hold" data-id="${esc(b.id)}">Reserve</button>`:""}<button class="b alt" data-close>Close</button></div>`,true);dlg.onclick=null;
- dlg.classList.add("amb");dlg.style.setProperty("--amb",/^#[0-9a-f]{6}$/i.test(b.cc||"")?b.cc:gColor(b.genre));const bg=document.createElement("div");bg.className="ambbg";if(s)bg.style.backgroundImage=`url(${JSON.stringify(s)})`;else{bg.style.background=gColor(b.genre);bg.classList.add("flat")}
+ dlg.classList.add("amb");dlg.style.setProperty("--amb",gColor(b.genre));const bg=document.createElement("div");bg.className="ambbg";if(s)bg.style.backgroundImage=`url(${JSON.stringify(s)})`;else{bg.style.background=gColor(b.genre);bg.classList.add("flat")}
  const inn=document.createElement("div");inn.className="ambin";while(dlg.firstChild)inn.appendChild(dlg.firstChild);dlg.append(bg,inn);if(!lim)loadJourney(b.id)}
 function similarDlg(id){const b=S.books.find(x=>x.id===id);if(!b)return;const g=(b.genre||"").toLowerCase(),l=S.books.filter(x=>x.id!==id&&(x.genre||"").toLowerCase()===g);
  open(`<h2>More in “${esc(b.genre)}”</h2>${l.length?l.slice(0,60).map(x=>`<div class="card" style="padding:10px 14px"><div class="info"><div class="t">${esc(x.title)}${stars(x)}</div><div class="s">${esc(x.author||"")}${x.shelf?" · Shelf "+esc(x.shelf):""}</div><div>${status(x)}</div></div></div>`).join(""):'<div class="empty">No other books with this genre yet.</div>'}<div class="row"><button class="b alt" data-close>Close</button></div>`);dlg.onclick=null}
@@ -1208,11 +1189,11 @@ ${selMode||!canEdit()||limitedMode?"":`<div class="bact">${actBtns(b)}<button cl
 
 /* ================= STUDENTS ================= */
 const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-const waNum=m=>{let d=String(m||"").replace(/\D/g,"");if(/^0\d{9}$/.test(d))d="971"+d.slice(1);if(/^5\d{8}$/.test(d))d="971"+d;return d.length>=10?d:""};
+
 function studentsView(m){const ql=sq.toLowerCase();
- const f=S.students.filter(x=>showArch?x.archived:!x.archived).filter(x=>(x.name+" "+(x.adm||"")+" "+gr(x)+" "+(x.email||"")+" "+(x.mobile||"")).toLowerCase().includes(ql));
+ const f=S.students.filter(x=>showArch?x.archived:!x.archived).filter(x=>(x.name+" "+(x.adm||"")+" "+gr(x)+" "+(x.email||"")).toLowerCase().includes(ql));
  const nArch=S.students.filter(x=>x.archived).length,show=f.slice(0,400);
- m.innerHTML=`<div class="bar"><div class="sbox">${ico("search")}<input id="sq" type="search" placeholder="Search name, grade, GR No. or mobile" value="${esc(sq)}" aria-label="Search students"></div><button class="b alt" data-act="idsearch">${ico("id")}Scan ID card</button>${canEdit()?`<button class="b alt" data-act="impstu">${ico("upload")}Import</button><button class="b alt" data-act="cardstu">${ico("scan")}Add from ID card</button><button class="b" data-act="addstu">${ico("plus")}Add student</button>`:""}</div>
+ m.innerHTML=`<div class="bar"><div class="sbox">${ico("search")}<input id="sq" type="search" placeholder="Search name, grade or GR No." value="${esc(sq)}" aria-label="Search students"></div><button class="b alt" data-act="idsearch">${ico("id")}Scan ID card</button>${canEdit()?`<button class="b alt" data-act="impstu">${ico("upload")}Import</button><button class="b alt" data-act="cardstu">${ico("scan")}Add from ID card</button><button class="b" data-act="addstu">${ico("plus")}Add student</button>`:""}</div>
 <div class="chips"><button class="chip" data-act="archtog" aria-pressed="${!showArch}">Current (${active().length})</button><button class="chip" data-act="archtog" aria-pressed="${showArch}">Left the school (${nArch})</button></div>
 ${f.length?`<div class="panel" style="padding:6px"><div class="twrap"><table class="tbl stack"><thead><tr><th>Student</th><th>GR No.</th><th>Grade</th><th class="n">Books now</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${show.map(stuRow).join("")}</tbody></table></div></div>${f.length>400?`<div class="note">Showing the first 400 of ${f.length}. Search to narrow the list.</div>`:""}`
  :(S.students.length?emptyBox("search","No students match","Try another name, grade or GR No."):emptyBox("users","No students yet","Add a student, fill one in from an ID card photo, or import your list from Excel.",canEdit()?`<button class="b" data-act="addstu">${ico("plus")}Add student</button>`:""))}`;
@@ -1220,16 +1201,15 @@ ${f.length?`<div class="panel" style="padding:6px"><div class="twrap"><table cla
 function studentCard(s){const n=S.books.filter(b=>b.loan&&b.loan.sid===s.id),late=n.filter(isLate).length,yr=yearReads(s.id);
  const lr=S.logs.filter(l=>l.type==="return"&&l.late&&l.sid===s.id).length;
  const has=(lr?`<span class="tag c-fair">${plural(lr,"late return")} on record</span> `:"")+(n.length?(late?`<span class="tag late">${late} overdue</span> `:"")+"Has: "+n.map(b=>esc(b.title)).join(", "):"No books borrowed");
- return`<div class="card ${n.length?"out":""}"><div class="av" aria-hidden="true">${esc(initials(s.name))}</div><div class="info"><div class="t">${esc(s.name)} ${badgeHtml(yr)}</div><div class="s">${s.kind==="staff"?'<span class="tag cond">Staff</span> ':""}${s.archived?'<span class="tag cond">Left the school</span> ':""}${gr(s)?"Grade "+esc(gr(s))+" · ":""}${s.adm?"GR No. "+esc(s.adm):'<span class="tag late">Needs GR No.</span>'}${s.mobile?" · "+esc(s.mobile):""}${s.email?" · "+esc(s.email):""}</div><div class="s">${has}${yr?` · ${plural(yr,"book")} this school year`:""}</div></div><div class="acts"><button class="b alt" data-act="shist" data-id="${esc(s.id)}">History</button>${canEdit()?`<button class="b alt" data-act="editstu" data-id="${esc(s.id)}">Edit</button>`:""}</div></div>`}
+ return`<div class="card ${n.length?"out":""}"><div class="av" aria-hidden="true">${esc(initials(s.name))}</div><div class="info"><div class="t">${esc(s.name)} ${badgeHtml(yr)}</div><div class="s">${s.kind==="staff"?'<span class="tag cond">Staff</span> ':""}${s.archived?'<span class="tag cond">Left the school</span> ':""}${gr(s)?"Grade "+esc(gr(s))+" · ":""}${s.adm?"GR No. "+esc(s.adm):'<span class="tag late">Needs GR No.</span>'}${s.email?" · "+esc(s.email):""}</div><div class="s">${has}${yr?` · ${plural(yr,"book")} this school year`:""}</div></div><div class="acts"><button class="b alt" data-act="shist" data-id="${esc(s.id)}">History</button>${canEdit()?`<button class="b alt" data-act="editstu" data-id="${esc(s.id)}">Edit</button>`:""}</div></div>`}
 
 function stuForm(s,fromCard){const em=s?(s.email||(s.contact&&s.contact.includes("@")?s.contact:"")):"";
  open(`<h2>${s?"Edit student":"Add student"}</h2>
-${s?"":`<div class="panel" style="margin:0 0 6px;padding:10px 12px"><b style="font-size:14px">Fill in from the school ID card</b><div class="note" style="margin-top:2px">Take a clear photo of the front of the card. The app reads the name, GR No., grade, mobile and year.</div><input id="s-card" type="file" accept="image/*" capture="environment" aria-label="Photo of the ID card" style="margin-top:6px"><div class="note" id="s-cst" role="status"></div></div>`}
+${s?"":`<div class="panel" style="margin:0 0 6px;padding:10px 12px"><b style="font-size:14px">Fill in from the school ID card</b><div class="note" style="margin-top:2px">Take a clear photo of the front of the card. The app reads the name, GR No. and grade.</div><input id="s-card" type="file" accept="image/*" capture="environment" aria-label="Photo of the ID card" style="margin-top:6px"><div class="note" id="s-cst" role="status"></div></div>`}
 <label for="s-name">Full name</label><input id="s-name" maxlength="120" value="${esc(s?.name)}" autocomplete="off">
 <label for="s-adm">GR No. (admission number)</label><input id="s-adm" maxlength="30" value="${esc(s?.adm)}" ${s&&s.adm?"disabled":""} autocomplete="off" inputmode="numeric">
 <div class="note">${s&&s.adm?"This number identifies the student and cannot be changed.":"The number printed on the ID card after “GR. NO”. It must be unique and cannot be changed later."}</div>
 <label for="s-grade">Grade and section</label><input id="s-grade" maxlength="20" value="${esc(s?gr(s):"")}" placeholder="For example, IX B" autocomplete="off">
-<label for="s-mob">Mobile (for WhatsApp reminders)</label><input id="s-mob" maxlength="20" value="${esc(s?.mobile)}" inputmode="tel" placeholder="971501234567" autocomplete="off">
 <label for="s-em">Email</label><input id="s-em" type="email" maxlength="120" value="${esc(em)}" autocomplete="off">
 <label for="s-kind">Type</label><select id="s-kind"><option value="student" ${s?.kind!=="staff"?"selected":""}>Student</option><option value="staff" ${s?.kind==="staff"?"selected":""}>Staff</option></select>
 <label>Avatar (optional, shown instead of initials)</label>${avPicker(s?.avatar||"","sav")}
@@ -1238,19 +1218,19 @@ ${s?`<label class="chk"><input type="checkbox" id="s-arch" ${s.archived?"checked
 <div class="row">${s&&isAdmin()?'<button class="b danger" type="button" data-x="del">Delete</button>':""}<button class="b alt" type="button" data-close>Cancel</button><button class="b" type="button" data-x="save">Save student</button></div>`);
  const cf=$("#s-card");if(cf){cf.onchange=async e=>{const f=e.target.files[0];if(!f)return;const say=t=>{const a=$("#s-cst");if(a)a.textContent=t};say("Reading the card… the first time can take a minute.");
   try{const r=await readCard(f,say);if(!$("#s-name"))return;let got=[];
-   if(r.name&&!$("#s-name").value){$("#s-name").value=r.name;got.push("name")}if(r.gr){$("#s-adm").value=r.gr;got.push("GR No.")}if(r.grade){$("#s-grade").value=r.grade;got.push("grade")}if(r.mobile){$("#s-mob").value=r.mobile;got.push("mobile")}
+   if(r.name&&!$("#s-name").value){$("#s-name").value=r.name;got.push("name")}if(r.gr){$("#s-adm").value=r.gr;got.push("GR No.")}if(r.grade){$("#s-grade").value=r.grade;got.push("grade")}
    if(r.gr&&findPerson(r.gr))say("Careful: GR No. "+r.gr+" is already registered to "+findPerson(r.gr).name+".");
    else say(got.length?"Read "+got.join(", ")+". Please check them, then save.":"Could not read the card. Try a sharper photo in good light, or type the details.")}catch(err){say("Could not read the card: "+(err.message||err)+". Type the details yourself.")}};if(fromCard)setTimeout(()=>cf.click(),100)}
  dlg.onclick=async e=>{const x=e.target.dataset.x;if(e.target.dataset.close!==undefined)return closeDlg();
-  if(x==="save"){const name=$("#s-name").value.trim(),grade=normGrade($("#s-grade").value),adm=(s&&s.adm?s.adm:normId($("#s-adm").value)),email=$("#s-em").value.trim(),kind=$("#s-kind").value==="staff"?"staff":"student",maxLoans=$("#s-max").value.trim(),mobile=$("#s-mob").value.replace(/[^\d+]/g,""),archived=!!$("#s-arch")?.checked;
+  if(x==="save"){const name=$("#s-name").value.trim(),grade=normGrade($("#s-grade").value),adm=(s&&s.adm?s.adm:normId($("#s-adm").value)),email=$("#s-em").value.trim(),kind=$("#s-kind").value==="staff"?"staff":"student",maxLoans=$("#s-max").value.trim(),archived=!!$("#s-arch")?.checked;
    if(!name||!adm){toast("Enter the student’s name and GR No.");return}
    if(!/^[A-Z0-9\-\/]{1,30}$/.test(adm)){toast("The GR No. can only contain letters, numbers, - and /.");return}
    if(email&&!EMAIL_RE.test(email)){toast("That email address does not look right.");return}
    if(maxLoans&&!(+maxLoans>=0&&+maxLoans<=50)){toast("The book limit must be between 0 and 50.");return}
-   const key=encodeURIComponent(adm),base={name,grade,email,kind,maxLoans,mobile,avatar:pickedAv("sav")};
+   const key=encodeURIComponent(adm),base={name,grade,email,kind,maxLoans,avatar:pickedAv("sav")};
    if(!s){if(S.students.some(z=>z.id===key||normId(z.adm)===adm)){toast("A student with this GR No. already exists.");return}saveStu({id:key,adm,...base});addLog({type:"stu_add",sid:key,sn:name});closeDlg();toast("Student saved.");return}
    if(s.adm){if(archived&&!s.archived&&S.books.some(b=>b.loan&&b.loan.sid===s.id)&&!await ask("This student still has borrowed books. Mark them as having left the school anyway?",{title:"Books still on loan",ok:"Mark as left"}))return;
-    updateDoc(doc(db,"students",s.id),clean({...base,archived,...(archived&&!s.archived?{archivedAt:Date.now()}:{})})).catch(fail);if(archived!==!!s.archived)addLog({type:archived?"stu_arch":"stu_unarch",sid:s.id,sn:name});closeDlg();toast("Student saved.");return}
+    updateDoc(doc(db,"students",s.id),{...clean({...base,archived,...(archived&&!s.archived?{archivedAt:Date.now()}:{})}),...("mobile" in s?{mobile:deleteField()}:{})}).catch(fail);if(archived!==!!s.archived)addLog({type:archived?"stu_arch":"stu_unarch",sid:s.id,sn:name});closeDlg();toast("Student saved.");return}
    if(!isAdmin()){toast("Only an administrator can add a GR No. to an existing record.");return}
    if(S.students.some(z=>z.id===key)){toast("A student with this GR No. already exists.");return}
    try{const w=writeBatch(db);w.set(doc(db,"students",key),clean({...s,id:key,adm,...base,archived}));w.delete(doc(db,"students",s.id));
@@ -1259,11 +1239,11 @@ ${s?`<label class="chk"><input type="checkbox" id="s-arch" ${s.archived?"checked
 
 /* ----- Excel import: Name, Grade, GR No., Mobile, Email, Type ----- */
 let pendingStu=[];
-function importStudentsDlg(){open(`<h2>Import students from Excel</h2><p class="note" style="margin-top:0">Put these column names in the first row: <b>Name</b>, <b>Grade</b>, <b>GR No</b>, and optionally <b>Mobile</b>, <b>Email</b> and <b>Type</b> (Student or Staff). The GR No. identifies each person. If it is already in the app, that record is <b>updated</b> (for example, to a new grade) and keeps any books they have borrowed.</p>
+function importStudentsDlg(){open(`<h2>Import students from Excel</h2><p class="note" style="margin-top:0">Put these column names in the first row: <b>Name</b>, <b>Grade</b>, <b>GR No</b>, and optionally <b>Email</b> and <b>Type</b> (Student or Staff). The GR No. identifies each person. If it is already in the app, that record is <b>updated</b> (for example, to a new grade) and keeps any books they have borrowed.</p>
 <input id="si-f" type="file" accept=".xlsx,.xls,.csv" aria-label="Choose an Excel or CSV file"><div id="si-out"></div>
 <div class="row" style="justify-content:space-between"><button class="b alt" data-x="tpl">Download template</button><button class="b alt" data-close>Close</button></div>`);pendingStu=[];
  dlg.onclick=e=>{if(e.target.dataset.close!==undefined)return closeDlg();
-  if(e.target.dataset.x==="tpl"){if(!window.XLSX)return toast("The spreadsheet tool did not load.");const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Name","Grade","GR No","Mobile","Email","Type"],["Aisha Khan","VII B","1042","971501234567","aisha@example.com","Student"],["Rahul Nair","IX A","877","","",""],["Meera Joseph","","T-015","","meera@example.com","Staff"]]),"Students");XLSX.writeFile(wb,"students-template.xlsx")}
+  if(e.target.dataset.x==="tpl"){if(!window.XLSX)return toast("The spreadsheet tool did not load.");const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Name","Grade","GR No","Email","Type"],["Aisha Khan","VII B","1042","aisha@example.com","Student"],["Rahul Nair","IX A","877","",""],["Meera Joseph","","T-015","meera@example.com","Staff"]]),"Students");XLSX.writeFile(wb,"students-template.xlsx")}
   if(e.target.dataset.x==="go")runStuImport()};
  $("#si-f").onchange=e=>readStuSheet(e.target.files[0])}
 async function readStuSheet(file){const out=$("#si-out");if(!file)return;pendingStu=[];const rows=await sheetRows(file,out);if(!rows)return;
@@ -1272,13 +1252,13 @@ async function readStuSheet(file){const out=$("#si-out");if(!file)return;pending
  if(ni<0||ai<0){out.innerHTML='<div class="note">Could not find the Name and GR No columns. Put the column names in the first row, or download the template.</div>';return}
  const byId=new Map(S.students.map(z=>[z.id,z])),seen=new Set(),add=[],upd=[];let same=0,skipped=0,dup=0,bad=0,moved=0;
  for(const r of rows.slice(1)){const g=i=>i>=0&&r[i]!=null?String(r[i]).trim():"";
-  const name=g(ni).slice(0,120),adm=normId(g(ai)),grade=normGrade(g(gi)).slice(0,20),mobile=g(mi).replace(/[^\d+]/g,"").slice(0,20),tv=g(ti).toLowerCase(),kind=/staff|teacher|yes|^t$/.test(tv)?"staff":tv?"student":"";let email=g(ei);
+  const name=g(ni).slice(0,120),adm=normId(g(ai)),grade=normGrade(g(gi)).slice(0,20),tv=g(ti).toLowerCase(),kind=/staff|teacher|yes|^t$/.test(tv)?"staff":tv?"student":"";let email=g(ei);
   if(!name&&!adm)continue;if(!name||!adm||!/^[A-Z0-9\-\/]{1,30}$/.test(adm)){skipped++;continue}
   const key=encodeURIComponent(adm);if(seen.has(key)){dup++;continue}seen.add(key);if(email&&!EMAIL_RE.test(email)){email="";bad++}
   const ex=byId.get(key);
-  if(!ex)add.push({id:key,adm,name,grade,email,mobile,kind:kind||"student"});
-  else{const gch=grade&&gr(ex)!==grade,ch=ex.name!==name||gch||(email&&ex.email!==email)||(mobile&&ex.mobile!==mobile)||(kind&&ex.kind!==kind)||ex.archived;
-   if(ch){if(gch)moved++;upd.push({id:key,adm,name,grade:grade||gr(ex),archived:false,...(email?{email}:{}),...(mobile?{mobile}:{}),...(kind?{kind}:{})})}else same++}}
+  if(!ex)add.push({id:key,adm,name,grade,email,kind:kind||"student"});
+  else{const gch=grade&&gr(ex)!==grade,ch=ex.name!==name||gch||(email&&ex.email!==email)||(kind&&ex.kind!==kind)||ex.archived;
+   if(ch){if(gch)moved++;upd.push({id:key,adm,name,grade:grade||gr(ex),archived:false,...(email?{email}:{}),...(kind?{kind}:{})})}else same++}}
  pendingStu=[...add,...upd];
  const notes=[dup?dup+" repeated in the file (first one used)":"",skipped?skipped+" skipped for a missing or unusable name or GR No.":"",bad?plural(bad,"invalid email")+" ignored":""].filter(Boolean);
  out.innerHTML=pendingStu.length?`<p><b>${add.length} new</b> and <b>${upd.length} to update</b>${moved?` (${moved} moving to a new grade; their borrowed books stay with them)`:""}. ${same} already up to date.</p>${notes.length?`<div class="note">${notes.join("; ")}.</div>`:""}<div class="row"><button class="b" data-x="go">Import ${plural(pendingStu.length,"student")}</button></div>`:`<div class="note">Nothing to import. ${same} students are already up to date.${notes.length?" "+notes.join("; ")+".":""}</div>`}
@@ -1295,13 +1275,13 @@ function gradeDlg(g){const months=rangeMonths(),cnt={};months.forEach(k=>Object.
 <div class="row">${od.length?`<button class="b alt" data-act="odgrade" data-v="${esc(g)}" data-close>Overdue report</button>`:""}<button class="b alt" data-close>Close</button></div>`);dlg.onclick=e=>{if(e.target.dataset.close!==undefined)closeDlg()}}
 
 function stuRow(s){const n=S.books.filter(b=>b.loan&&b.loan.sid===s.id),late=n.filter(isLate).length,yr=yearReads(s.id),lim=maxFor(s);
- return`<tr class="click" data-act="profile" data-id="${esc(s.id)}"><td class="full"><div class="tcell">${avHtml(s)}<div style="min-width:0"><div class="t">${esc(s.name)} ${badgeHtml(yr)}</div><div class="s">${s.kind==="staff"?"Staff":"Student"}${s.mobile?" · "+esc(s.mobile):""}</div></div></div></td>
+ return`<tr class="click" data-act="profile" data-id="${esc(s.id)}"><td class="full"><div class="tcell">${avHtml(s)}<div style="min-width:0"><div class="t">${esc(s.name)} ${badgeHtml(yr)}</div><div class="s">${s.kind==="staff"?"Staff":"Student"}</div></div></div></td>
 <td data-l="GR No.">${s.adm?esc(s.adm):'<span class="tag late">Missing</span>'}</td><td data-l="Grade">${esc(gr(s)||"–")}</td><td class="n" data-l="Books now">${n.length}${lim?` <span class="s">/ ${lim}</span>`:""}</td>
 <td data-l="Status">${s.archived?'<span class="tag cond">Left the school</span>':late?`<span class="tag late">${late} overdue</span>`:n.length?'<span class="tag out">Has books</span>':'<span class="tag">All returned</span>'}</td>
 <td class="n" data-l=""><button class="b alt" data-act="profile" data-id="${esc(s.id)}" aria-label="Open ${esc(s.name)}">View</button></td></tr>`}
 function stuProfile(id){const s=stu(id);if(!s)return;const now=S.books.filter(b=>b.loan&&b.loan.sid===id).sort((a,b)=>a.loan.due-b.loan.due),late=now.filter(isLate),yr=yearReads(id),lim=maxFor(s);
  const hist=S.logs.filter(l=>l.sid===id&&["lend","return","renew"].includes(l.type)).slice(0,30),lr=S.logs.filter(l=>l.type==="return"&&l.late&&l.sid===id).length;
- open(`${readerCard(s)}${s.archived?'<span class="tag cond" style="margin:-6px 0 12px">Left the school</span>':""}${s.mobile||s.email?`<div class="s" style="margin:-8px 0 14px">${[s.mobile&&"Mobile "+esc(s.mobile),s.email&&esc(s.email)].filter(Boolean).join(" · ")}</div>`:""}
+ open(`${readerCard(s)}${s.archived?'<span class="tag cond" style="margin:-6px 0 12px">Left the school</span>':""}${s.email?`<div class="s" style="margin:-8px 0 14px">${esc(s.email)}</div>`:""}
 <div class="grid2" style="gap:18px"><section><h3 style="font-size:15px;margin-bottom:8px">Borrowed now</h3>${now.length?now.map(b=>`<div class="card" style="padding:10px 12px">${cov(b)}<div class="info"><div class="t">${esc(b.title)}</div><div class="s">Due ${fmtL(b.loan.due)}</div><div>${statusTag(b)}${isLate(b)?` <span class="s">${plural(Math.ceil((Date.now()-b.loan.due)/day),"day")} late</span>`:""}</div></div>${canEdit()?`<div class="acts"><button class="b alt" data-act="deskret" data-id="${esc(b.id)}">${ico("ret")}Return</button>${canRenew(b)?`<button class="b alt" data-act="renew" data-id="${esc(b.id)}">Renew</button>`:""}</div>`:""}</div>`).join(""):emptyBox("check","No books borrowed","")}</section>
 <section><h3 style="font-size:15px;margin-bottom:8px">Borrowing history</h3><div id="pf-hist">${hist.length?`<ul class="tl">${hist.map(l=>`<li class="${l.type==="return"?(l.late?"late":"ret"):""}"><b>${l.type==="lend"?"Borrowed":l.type==="renew"?"Renewed":"Returned"}</b> “${esc(l.bt||"")}”<div class="s">${fmtL(num(l.at))}${l.type==="return"&&l.late?` · ${plural(num(l.dl),"day")} late`:""}${l.rating?` · rated ${num(l.rating)} ★`:""}</div></li>`).join("")}</ul><div class="note">From the latest 600 records in the activity log.</div>`:emptyBox("clock","No history yet","")}</div></section></div>
 <div class="row">${canEdit()&&!s.archived?`<button class="b" data-act="desklend" data-id="${esc(s.id)}">${ico("lend")}Lend a book</button>`:""}${canEdit()?`<button class="b alt" data-act="editstu" data-id="${esc(s.id)}">${ico("edit")}Edit</button>`:""}<button class="b alt" data-close>Close</button></div>`,true);dlg.onclick=null;loadHist(id)}
@@ -1359,11 +1339,11 @@ const tplVars=(s,bs,lateFlag)=>({name:s.name,first:String(s.name||"").split(/\s+
 function remindersDlg(){const soon=Date.now()+ST.remindDays*day,late=S.books.filter(isLate),due=S.books.filter(b=>b.loan&&!isLate(b)&&b.loan.due<=soon);remMsgs=[];
  const section=(list,lateFlag)=>{const g={};list.forEach(b=>{(g[b.loan.sid]=g[b.loan.sid]||[]).push(b)});
   return Object.entries(g).map(([sid,bs])=>{const s=stu(sid)||{name:"Student"},text=fill(lateFlag?ST.tplOverdue:ST.tplRemind,tplVars(s,bs,lateFlag)),i=remMsgs.push(text)-1;
-   const em=(s.email||(String(s.contact||"").includes("@")?s.contact:"")).trim(),wa=waNum(s.mobile||(!String(s.contact||"").includes("@")?s.contact:""));
-   return`<div class="card ${lateFlag?"out":""}" style="display:block"><div class="t">${esc(s.name)}${gr(s)?" ("+esc(gr(s))+")":""}${s.adm?" · GR "+esc(s.adm):""}</div><div class="note">${esc(text)}</div><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="b" data-x="copy" data-i="${i}">Copy message</button>${EMAIL_RE.test(em)?`<a class="b alt" href="mailto:${encodeURIComponent(em)}?subject=${encodeURIComponent("Library book reminder")}&body=${encodeURIComponent(text)}">Email</a>`:""}${wa?`<a class="b alt" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div></div>`}).join("")};
+   const em=(s.email||(String(s.contact||"").includes("@")?s.contact:"")).trim();
+   return`<div class="card ${lateFlag?"out":""}" style="display:block"><div class="t">${esc(s.name)}${gr(s)?" ("+esc(gr(s))+")":""}${s.adm?" · GR "+esc(s.adm):""}</div><div class="note">${esc(text)}</div><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="b" data-x="copy" data-i="${i}">Copy message</button>${EMAIL_RE.test(em)?`<a class="b alt" href="mailto:${encodeURIComponent(em)}?subject=${encodeURIComponent("Library book reminder")}&body=${encodeURIComponent(text)}">Email</a>`:""}<a class="b alt" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`}).join("")};
  const a=section(late,true),b=section(due,false);
  open(`<h2>Reminders</h2>${a||b?"":'<div class="empty">Nothing is overdue or due in the next '+plural(ST.remindDays,"day")+'.</div>'}${a?`<label>Overdue</label>${a}`:""}${b?`<label>Due in the next ${plural(ST.remindDays,"day")}</label>${b}`:""}
-<div class="note">The wording comes from the templates in Settings. Copy it, or use Email or WhatsApp to send it yourself. WhatsApp uses the student's mobile number.</div><div class="row"><button class="b alt" data-close>Close</button></div>`);
+<div class="note">The wording comes from the templates in Settings. Copy it, or use Email or WhatsApp to send it yourself. WhatsApp opens with the message written; choose the parent's chat and press send.</div><div class="row"><button class="b alt" data-close>Close</button></div>`);
  dlg.onclick=e=>{if(e.target.dataset.close!==undefined)return closeDlg();if(e.target.dataset.x==="copy"){const t=remMsgs[+e.target.dataset.i];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Message copied."),()=>toast("Could not copy. Select the message text and copy it yourself."))}}}
 
 /* ================= REQUESTS: RESERVATIONS AND SUGGESTIONS ================= */
@@ -1607,7 +1587,7 @@ function dashView(m){for(const k in CH)delete CH[k];
  const card=(ic,c,v,l,sm,x="")=>`<div class="b-tile ${x}"><span class="si ${c}">${ico(ic)}</span><div><b class="cu" data-v="${String(v).replace(/[^0-9]/g,"")}">${v}</b><div class="l">${l}</div><div class="s">${sm}</div></div></div>`;
  const t0=new Date();t0.setHours(0,0,0,0);const tl=limitedMode?[]:S.logs.filter(l=>num(l.at)>=+t0),lentT=tl.filter(l=>l.type==="lend").length,retT=tl.filter(l=>l.type==="return").length;
  const stats=`<div class="stats-tiles" style="display:contents">${card("book","blue",fmtN(B.length),"Total books",`${plural(titles,"title")}${genres?" · "+plural(genres,"genre"):""}`)}${card("check","green",fmtN(avail),"Available",B.length?Math.round(avail/B.length*100)+"% of the collection":"–")}${card("clock","amber",fmtN(onLoan.length),"Currently borrowed",limitedMode?"&nbsp;":dueToday?plural(dueToday,"book")+" due back today":dueWeek?dueWeek+" due in the next 7 days":"None due this week")}${limitedMode?"":card("alert",late.length?"red":"green",fmtN(late.length),"Overdue",late.length?`Oldest ${plural(worst,"day")} late · <button class="linkbtn" style="padding:0;font-size:12px" data-act="reminders">Remind</button>`:"Everything is on time",late.length?"crit":"")}</div>`;
- const welcome=`<section class="welcome b-hero"><div>${seasonPill()}<div class="wd">${esc(today)}</div><h2>Good ${h<12?"morning":h<17?"afternoon":"evening"}, ${esc(first)}</h2><p>Here's what's happening in your library today.</p>${limitedMode?"":`<div class="today"><div><b>${lentT}</b><span>lent today</span></div><div><b>${retT}</b><span>returned today</span></div><div><b>${dueToday}</b><span>due back today</span></div></div>`}</div><div class="qa">${qa}</div>${limitedMode?"":tickerHtml()}</section>`;
+ const welcome=`<section class="welcome b-hero"><div>${seasonPill()}<div class="wd">${esc(today)}</div><h2>Good ${h<12?"morning":h<17?"afternoon":"evening"}, ${esc(first)}</h2><p>Here's what's happening in your library today.</p>${limitedMode?"":`<div class="today"><div><b>${lentT}</b><span>lent today</span></div><div><b>${retT}</b><span>returned today</span></div><div><b>${dueToday}</b><span>due back today</span></div></div>`}</div><div class="qa">${qa}</div></section>`;
  const bento=`<div class="bento">${welcome}${stats}</div>`;
  const recent=[...new Map(B.slice().sort((a,c)=>(c.addedAt||0)-(a.addedAt||0)).map(b=>[root(b),b])).values()].slice(0,8);
  const recentHtml=`<section class="panel"><div class="ph"><div><h3>Recently added</h3><div class="sub2">The newest titles in the collection</div></div><button class="mini" data-act="gotab" data-v="books">All books</button></div>${recent.length?`<div class="minibooks">${recent.map(b=>`<button class="minibook" data-act="detail" data-id="${esc(b.id)}" aria-label="${esc(b.title)}">${book3d(b)}<span class="t">${esc(b.title)}</span><span class="s" style="display:block">${b.addedAt?ago(b.addedAt):""}</span></button>`).join("")}</div>`:emptyBox("book","No books yet","",canEdit()?`<button class="b" data-act="addbook">${ico("plus")}Add book</button>`:"")}</section>`;
@@ -1689,7 +1669,7 @@ async function exportAll(){toast("Preparing the workbook… this can take a mome
  const sn=sid=>stu(sid)?.name||"";
  const ok=writeXlsx("library-export-"+new Date().toISOString().slice(0,10),{
   Books:[["Title","Author","ISBN","Genre","Shelf","Status","Condition","On loan to","Due","Times borrowed","Rating","Added"],...S.books.map(b=>[b.title,b.author||"",b.isbn||"",b.genre||"",b.shelf||"",b.state?STL[b.state]:b.loan?"Borrowed":"Available",b.cond||"",b.loan?sn(b.loan.sid):"",b.loan?fmtL(b.loan.due):"",num(b.borrows),num(b.rN)?(num(b.rSum)/num(b.rN)).toFixed(1):"",b.addedAt?fmtL(b.addedAt):""])],
-  Students:[["Name","GR No","Grade","Type","Mobile","Email","Left the school","Books now","Books this school year"],...S.students.map(s=>[s.name,s.adm||"",gr(s),s.kind==="staff"?"Staff":"Student",s.mobile||"",s.email||"",s.archived?"Yes":"",S.books.filter(b=>b.loan&&b.loan.sid===s.id).length,yearReads(s.id)])],
+  Students:[["Name","GR No","Grade","Type","Email","Left the school","Books now","Books this school year"],...S.students.map(s=>[s.name,s.adm||"",gr(s),s.kind==="staff"?"Staff":"Student",s.email||"",s.archived?"Yes":"",S.books.filter(b=>b.loan&&b.loan.sid===s.id).length,yearReads(s.id)])],
   Loans:[["Book","Student","GR No","Grade","Borrowed","Due","Overdue","Renewals"],...S.books.filter(b=>b.loan).map(b=>{const s=stu(b.loan.sid);return[b.title,s?.name||"",s?.adm||"",gr(s),fmtL(b.loan.date),fmtL(b.loan.due),isLate(b)?"Yes":"",num(b.loan.renewals)]})],
   Reservations:[["Book","GR No","Student","Requested"],...S.holds.map(h=>[h.bt,h.adm,stu(h.sid)?.name||h.sn||"",fmtL(h.at)])],
   Suggestions:[["Title","Author","Note","GR No","Status","Date"],...S.sugg.map(x=>[x.title,x.author||"",x.note||"",x.adm,SUGS[x.status]||x.status,fmtL(x.at)])],
@@ -1703,21 +1683,20 @@ function registerRep(){const all=S.books.slice().sort((a,b)=>accNum(a)-accNum(b)
 
 /* ================= KIOSK (reads the catalog only: no borrower details) ================= */
 function kioskView(m){const pub=isPub(),gs=[...new Set(S.books.map(b=>String(b.genre||"").trim()).filter(Boolean))].sort(),seen=new Set(),L=[],ql=kq.toLowerCase(),roots=new Set(S.books.map(root)).size;
- S.books.filter(b=>(!kg||b.genre===kg)&&(kc<0||colourMatch(b,kc))&&(b.title+" "+(b.author||"")+" "+(b.isbn||"")+" "+(b.genre||"")).toLowerCase().includes(ql)).forEach(b=>{if(!seen.has(root(b))){seen.add(root(b));L.push(b)}});
- const browsing=!kq&&!kg&&kc<0,hasCC=S.books.some(b=>b.cc),[mood,greet]=kioskMood(),fact=kioskFact(),uniq=list=>{const s=new Set();return list.filter(b=>!s.has(root(b))&&s.add(root(b)))},av=b=>copiesOf(b).some(c=>!c.loan&&!c.state);
+ S.books.filter(b=>(!kg||b.genre===kg)&&(b.title+" "+(b.author||"")+" "+(b.isbn||"")+" "+(b.genre||"")).toLowerCase().includes(ql)).forEach(b=>{if(!seen.has(root(b))){seen.add(root(b));L.push(b)}});
+ const browsing=!kq&&!kg,[mood,greet]=kioskMood(),fact=kioskFact(),uniq=list=>{const s=new Set();return list.filter(b=>!s.has(root(b))&&s.add(root(b)))},av=b=>copiesOf(b).some(c=>!c.loan&&!c.state);
  const tile=b=>`<button class="tile" data-act="detail" data-id="${esc(b.id)}" aria-label="${esc(b.title)}">${book3d(b)}<span class="t">${esc(b.title)}</span><span class="s" style="display:block">${esc(b.author||"")}</span><span style="display:block;margin-top:4px">${av(b)?'<span class="tag">Available</span>':'<span class="tag out">Borrowed</span>'}</span></button>`;
  const newest=uniq(S.books.slice().sort((a,b)=>(b.addedAt||0)-(a.addedAt||0))).slice(0,12),popular=uniq(S.books.filter(b=>num(b.borrows)).sort((a,b)=>num(b.borrows)-num(a.borrows))).slice(0,12),W=botw();
  const P=S.pub,readers=!pub&&P&&P.readers&&P.top&&P.top.length&&P.month===mKey(Date.now());
  const gcount=g=>new Set(S.books.filter(b=>b.genre===g).map(root)).size;
- m.innerHTML=`<section class="khero ${mood}">${seasonPill()}<div class="wd">${pub?"Indian Public High School · online catalogue":esc(greet)}</div><h2>What will you read next?</h2><p>Search ${plural(roots,"book")} in the library${pub?". Come to the library desk to borrow.":"."}</p><div class="sbox kbig">${ico("search")}<input id="kq" type="search" placeholder="Search by title, author or subject" value="${esc(kq)}" aria-label="Search books"></div>${fact&&browsing?`<div class="fact">${ico("bulb")}<span><b>Did you know?</b> ${esc(fact)}</span></div>`:""}<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:1"><button class="b alt sm" type="button" data-act="ktext" aria-pressed="${document.body.classList.contains("kiosk-lg")}">${document.body.classList.contains("kiosk-lg")?"Normal text":"Larger text"}</button>${pub?"":`<button class="b alt sm" type="button" data-act="kavatar">${ico("user")}Choose your avatar</button>`}</div></section>
+ m.innerHTML=`<section class="khero ${mood}">${seasonPill()}<div class="wd">${pub?"Indian Public High School · online catalogue":esc(greet)}</div><h2>What will you read next?</h2><p>Search ${plural(roots,"book")} in the library${pub?". Come to the library desk to borrow.":"."}</p><div class="sbox kbig">${ico("search")}<input id="kq" type="search" placeholder="Search by title, author or subject" value="${esc(kq)}" aria-label="Search books"></div>${fact&&browsing?`<div class="fact">${ico("bulb")}<span><b>Did you know?</b> ${esc(fact)}</span></div>`:""}<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;position:relative;z-index:1"><button class="b alt sm" type="button" data-act="ktext" aria-pressed="${document.body.classList.contains("kiosk-lg")}">${document.body.classList.contains("kiosk-lg")?"Normal text":"Larger text"}</button></div></section>
 ${gs.length?`<div class="gtiles">${(kg?[`<button class="gtile" data-kg="" style="--gc:#14337a">${ico("x")}<b>All categories</b></button>`]:[]).concat(gs.slice(0,kg?0:12).map(g=>`<button class="gtile" data-kg="${esc(g)}" style="--gc:${gColor(g)}"><b>${esc(g)}</b><span>${plural(gcount(g),"book")}</span></button>`)).join("")}</div>`:""}
-${hasCC?`<div class="swatches" role="group" aria-label="Find a book by its cover colour"><span class="s">Remember the cover colour?</span>${SWATCH.map(([n,c],i)=>`<button type="button" class="sw" data-act="kc" data-v="${i}" style="background:${c}" aria-pressed="${kc===i}" aria-label="${n} covers" title="${n}"></button>`).join("")}${kc>=0?`<button class="linkbtn" data-act="kc" data-v="${kc}">Clear colour</button>`:""}</div>`:""}
 ${browsing?`${W?`<section class="spot"><div class="spotc">${cover(W.b,"bigcov")}</div><div style="min-width:0"><div class="wd" style="color:var(--warn)">${ico("star")} Book of the week</div><h2>${esc(W.b.title)}</h2><p class="s" style="font-size:15px;margin:2px 0 10px">${[W.b.author,W.b.genre].filter(Boolean).map(esc).join(" · ")}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${av(W.b)?'<span class="tag">Available now</span>':'<span class="tag out">Borrowed right now</span>'}<span class="tag gold plain">${esc(W.why)}</span></div>${(W.b.reviews||[]).find(r=>r.t)?`<div class="rev" style="margin-top:12px">“${esc((W.b.reviews||[]).find(r=>r.t).t)}”</div>`:""}<div class="row" style="justify-content:flex-start"><button class="b" data-act="detail" data-id="${esc(W.b.id)}">See details</button>${!pub&&canHold(W.b)?`<button class="b alt" data-act="hold" data-id="${esc(W.b.id)}">Reserve</button>`:""}</div></div></section>`:""}
 ${newest.length?`<h2 class="sect">New arrivals</h2><div class="hscroll">${newest.map(tile).join("")}</div>`:""}${popular.length?`<h2 class="sect">Most popular</h2><div class="hscroll">${popular.map(tile).join("")}</div>`:""}
 ${readers?`<h2 class="sect">Top readers this month</h2><div class="podium">${P.top.slice(0,3).map((r,i)=>`<div class="pod p${i+1}">${AVS[r.a]?`<div class="av lg avi">${avatarSvg(r.a)}</div>`:`<div class="av lg">${esc(initials(r.n))}</div>`}<b>${esc(r.n)}</b><span class="s">${r.g?"Grade "+esc(r.g):""}</span><div class="pbar"><span>${i+1}</span>${plural(num(r.c),"book")}</div></div>`).join("")}</div>${P.top.length>3?`<div class="panel">${P.top.slice(3,10).map((r,i)=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><div class="av" style="width:30px;height:30px;font-size:13px">${i+4}</div><div class="info"><div class="t">${esc(r.n)} ${r.b&&["gold","silver","bronze"].includes(r.b)?`<span class="badge ${r.b}">★ ${r.b[0].toUpperCase()+r.b.slice(1)}</span>`:""}</div><div class="s">${r.g?"Grade "+esc(r.g):""}</div></div><b>${plural(num(r.c),"book")}</b></div>`).join("")}</div>`:""}`:""}
 ${pub?"":forestHtml()}
 ${pub?"":`<section class="sugg"><div>${ILLU.inbox}</div><div style="flex:1;min-width:200px"><h3>Can't find the book you want?</h3><p class="s">Tell the librarian and they may order it for the library.</p></div><button class="b gold lg" data-act="suggest">${ico("bulb")}Suggest a book</button></section>`}
-<h2 class="sect">All books</h2>`:`<div class="s" style="margin:4px 0 12px">${plural(L.length,"book")} found${kg?" in "+esc(kg):""}${kc>=0?" with "+SWATCH[kc][0].toLowerCase()+" covers":""}</div>`}
+<h2 class="sect">All books</h2>`:`<div class="s" style="margin:4px 0 12px">${plural(L.length,"book")} found${kg?" in "+esc(kg):""}</div>`}
 ${L.length?L.slice(0,browsing?30:120).map(b=>`<div class="card ${av(b)?"":"out"}"><span class="covw" data-act="detail" data-id="${esc(b.id)}" role="button" tabindex="0" aria-label="Details for ${esc(b.title)}">${cover(b)}</span><div class="info"><div class="t" style="font-size:17px">${esc(b.title)}${stars(b)}</div><div class="s">${esc(b.author||"")}</div><div class="s">${b.genre?`<span class="gdot" style="--gc:${gColor(b.genre)}"></span>${esc(b.genre)}`:""}${b.genre&&b.shelf?" · ":""}${b.shelf?"Shelf "+esc(b.shelf):""}</div><div>${avTag(copiesOf(b))}</div></div><div class="acts">${!pub&&canHold(b)?`<button class="b" data-act="hold" data-id="${esc(b.id)}">Reserve</button>`:""}<button class="b alt" data-act="detail" data-id="${esc(b.id)}">Details</button></div></div>`).join("")+(browsing&&L.length>30?`<div class="note">Search or choose a category to see more.</div>`:""):emptyBox("search","No books match",pub?"Try another word or category.":`Try another word or category, or <button class="linkbtn" data-act="suggest" style="padding:0">suggest a book</button>.`)}`;
  searchBind("kq",v=>kq=v)}
 
@@ -1772,7 +1751,7 @@ function idScanSearch(){lendCtx=null;idScan=true;scan(code=>{idScan=false;const 
 function parseCard(text){const T=String(text||"").replace(/[|]/g,"I"),lines=T.split(/\n/).map(l=>l.trim()).filter(Boolean),out={};
  const g=T.match(/G\s*R\s*[.,:]?\s*N\s*[O0Q]\s*[.,:]?\s*[:;.\-]?\s*([0-9OIl]{1,8})/i);if(g)out.gr=normId(g[1].replace(/[Oo]/g,"0").replace(/[Il]/g,"1"));
  const gd=T.match(/GRADE\s*[:;.\-]?\s*(KG ?[12]|LKG|UKG|[IVX]{1,4}|\d{1,2})\s*[-\/]?\s*([A-Z])?\b/i);if(gd)out.grade=normGrade(gd[1]+(gd[2]?" "+gd[2]:""));
- const mb=T.match(/MOBILE\s*[:;.\-]?\s*(\+?[0-9][0-9 ]{7,15}[0-9])/i);if(mb)out.mobile=mb[1].replace(/\s/g,"");
+ 
  const yr=T.match(/YEAR\s*[:;.\-]?\s*(20\d\d)\s*[-–]\s*(20\d\d)/i);if(yr)out.year=yr[1]+"-"+yr[2];
  const gi=lines.findIndex(l=>/G\s*R\s*[.,:]?\s*N\s*[O0]/i.test(l));
  if(gi>0)for(let i=gi-1;i>=Math.max(0,gi-3);i--){const l=lines[i].replace(/[^A-Za-z .'-]/g,"").trim();if(/^[A-Za-z][A-Za-z .'-]{2,}$/.test(l)&&l.split(/\s+/).length<=5&&!/SCHOOL|INDIAN|PUBLIC|KHAIMAH|UAE|STUDENT|RAS AL/i.test(l)){out.name=titleCase(l.replace(/\s+/g," "));break}}
@@ -1810,7 +1789,6 @@ function settingsView(m){if(isKiosk()){tab="dash";return render()}
  m.innerHTML=`<div class="setgrid"><div class="setnav" role="group" aria-label="Settings section">${tabs.map(k=>`<button type="button" data-act="stab" data-v="${k}" aria-pressed="${sTab===k}">${ico(SI[k])}${STABS[k]}</button>`).join("")}</div><div id="set-body">${({account:setAccount,borrowing:setBorrowing,messages:setMessages,security:setSecurity,data:setData,about:setAbout}[sTab])()}</div></div>`;
  const pf=$("#pw-form");if(pf)pf.onsubmit=changePw;
  $$("[data-hi]").forEach(el=>el.addEventListener("input",()=>{holEdit=holEdit||clean(ST.holidays||[]);const h=holEdit[+el.dataset.hi];if(h)h[el.dataset.hf]=el.value}));
- const pq=$("#pubqr");if(pq)loadQR().then(()=>{const qr=qrcode(0,"M");qr.addData(pubLink());qr.make();pq.innerHTML=qr.createImgTag(4,0)}).catch(()=>pq.remove());
  const th=$("#st-theme");if(th)th.onchange=e=>setTheme(e.target.value);
  const sz=$("#st-size");if(sz)sz.onchange=e=>{setPref("lib-size",e.target.value);applyPrefs();requestAnimationFrame(drawCharts)};
  const hc=$("#st-hc");if(hc)hc.onchange=e=>{setPref("lib-contrast",e.target.checked?"high":"");applyPrefs()};
@@ -1848,16 +1826,14 @@ ${chk("st-srv","Reminders are sent by the server every morning (Cloud Function, 
 <label for="st-tr">Reminder message</label><textarea id="st-tr" maxlength="1000">${esc(ST.tplRemind)}</textarea><label for="st-to">Overdue message</label><textarea id="st-to" maxlength="1000">${esc(ST.tplOverdue)}</textarea>
 <div class="note">You can use: {name}, {first}, {grade}, {gr}, {books}, {count}, {count_text} (“This book is” or “These books are”), {it_them}, {due}, {school}. The same wording is used for the Copy, Email and WhatsApp buttons.</div>
 <div class="row" style="justify-content:flex-start"><button class="b alt" type="button" data-x="tplreset" onclick="document.getElementById('st-tr').value=${esc(JSON.stringify(TPL_REMIND))};document.getElementById('st-to').value=${esc(JSON.stringify(TPL_OVERDUE))}">Restore the original wording</button></div></section>
-<section class="panel"><h3>Weekly summary for the librarian</h3>${chk("st-wk","Email a list of overdue books once a week",ST.weeklyOn)}${fld("st-wt","Send it to",ST.weeklyTo,"One or more email addresses, separated by commas.","text")}</section>
-<div class="row"><button class="b alt" data-act="sendrem">Send due reminders now</button><button class="b alt" data-act="sendweek">Send weekly summary now</button><button class="b" data-act="savest">Save settings</button></div>`}
+<div class="row"><button class="b alt" data-act="sendrem">Send due reminders now</button><button class="b" data-act="savest">Save settings</button></div>`}
 function setSecurity(){return`<section class="panel"><h3>Signing in</h3><dl class="kv"><dt>App Check</dt><dd>${APP_CHECK_SITE_KEY?"On (reCAPTCHA v3)":"Not set up yet (see SETUP.md)"}</dd><dt>Two-step sign-in</dt><dd>${REQUIRE_2FA?"Required for every account except the kiosk":"Off in this copy of the app"}</dd><dt>New passwords</dt><dd>At least 10 characters, upper-case and lower-case letters and a number</dd></dl>
 ${fld("st-idle","Sign staff out after this many minutes without activity",ST.idleMinutes,"Use 0 to turn it off. The kiosk is never signed out; it returns to the start screen after a minute instead.")}</section>
 <section class="panel"><h3>Privacy</h3>${chk("st-hide","Hide student names from read-only accounts",ST.hideNamesFromViewer)}<div class="note">Read-only accounts then see only the catalogue and whether each book is available. The security rules enforce this, so the names can't be read another way.</div>
 ${chk("st-kr","Show top readers on the kiosk",ST.showReadersOnKiosk)}<div class="note">Shows first name, initial and grade only.</div></section>${saveRow}`}
-function setData(){return`<section class="panel"><h3>Online catalogue for phones</h3><div class="sub2">A public page where students and parents can search the library and see what is available, without signing in. It shows titles only, never who borrowed what.</div>${chk("st-pub","Switch on the online catalogue",ST.publicCatalog)}<div class="inl" style="margin-top:10px;align-items:flex-start"><div style="flex:2;min-width:220px"><label for="pub-l" style="margin-top:0">Link to share</label><input id="pub-l" readonly value="${esc(pubLink())}" onfocus="this.select()"><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="b alt" data-act="copylink">${ico("file")}Copy link</button><button class="b" data-act="savest">Save</button></div><div class="note">Print the QR code for the library notice board. It only works while the catalogue is switched on.</div></div><div class="qr" id="pubqr" style="flex:none;margin:0" aria-label="QR code for the online catalogue"></div></div></section>
+function setData(){return`${isAdmin()&&S.students.some(x=>x.mobile)?`<section class="panel"><h3>Stored mobile numbers</h3><div class="sub2">The library no longer keeps student mobile numbers. ${plural(S.students.filter(x=>x.mobile).length,"student record still has one","student records still have one")}.</div><button class="b alt" data-act="purgemob">${ico("trash")}Delete all stored mobile numbers</button></section>`:""}
 <section class="panel"><h3>Accession numbers and spine labels</h3><div class="sub2">Every copy gets its own number, added automatically for new books. Labels carry it as a barcode for lending and stock-taking.</div><div class="row" style="justify-content:flex-start;margin-top:0"><button class="b alt" data-act="assignacc">${ico("plus")}Number books that have none (${S.books.filter(b=>!b.acc).length})</button><button class="b alt" data-act="rtab" data-v="register">Open the accession register</button></div><div class="note">To print labels, select books on the Books page and choose Labels, or use the register. Labels fit A4 sheets of 3 × 7 (63.5 × 38.1 mm).</div></section>
-<section class="panel"><h3>Book covers</h3><div class="sub2">Covers are looked up automatically from the ISBN on library computers. Books without a cover online keep a coloured cover with their title.</div><button class="b alt" data-act="findcovers">${ico("refresh")}Find missing covers now (${S.books.filter(b=>!img(b.cover)&&b.isbn).length})</button>
-<div class="note" style="margin-top:12px">The kiosk can find books by cover colour. Library computers work the colours out in the background; this does the rest now.</div><button class="b alt" data-act="findcolours">${ico("refresh")}Work out cover colours (${S.books.filter(b=>img(b.cover)&&!b.cc).length})</button></section>
+<section class="panel"><h3>Book covers</h3><div class="sub2">Covers are looked up automatically from the ISBN on library computers. Books without a cover online keep a coloured cover with their title.</div><button class="b alt" data-act="findcovers">${ico("refresh")}Find missing covers now (${S.books.filter(b=>!img(b.cover)&&b.isbn).length})</button></section>
 <section class="panel"><h3>Backup</h3><div class="sub2">Download everything as one file: books, students, the full audit log, reservations, suggestions, users and settings. It contains personal details and your EmailJS keys, so keep it somewhere safe.</div><button class="b" data-act="backup">Download backup</button></section>
 <section class="panel"><h3>Export to Excel</h3><div class="sub2">Readable spreadsheets of books, students, loans and the audit log.</div><button class="b alt" data-act="rtab" data-v="export">Open Reports, Export</button></section>
 <section class="panel"><h3>New school year</h3><div class="sub2">Move every student up one grade, and mark the final grade as having left the school. Their borrowing history is kept.</div><button class="b" data-act="rollover">Start the rollover</button></section>
@@ -1868,21 +1844,20 @@ function setAbout(){const f=multiFactor(auth.currentUser).enrolledFactors;
 <dt>Firebase project</dt><dd>${esc(firebaseConfig.projectId)}</dd><dt>Signed in</dt><dd>${esc(auth.currentUser.email)} · ${RL[role()]} · two-step ${f.length?"on":"off"}</dd><dt>Browser</dt><dd>${esc(navigator.userAgent.replace(/^Mozilla\/5\.0\s*/,"").slice(0,120))}</dd></dl></section>
 <section class="panel"><h3>What's new in ${APP.version}</h3><ul style="margin:6px 0 0;padding-left:20px">${CHANGES.map(c=>`<li style="margin:3px 0">${esc(c)}</li>`).join("")}</ul></section>`}
 function saveSettings(){const v=id=>$(id)?.value,n=(id,d,min=0,max=999)=>{const e=$(id);if(!e)return d;const x=parseInt(e.value,10);return isNaN(x)?d:Math.min(max,Math.max(min,x))},c=(id,d)=>$(id)?$(id).checked:d,s=(id,d,max=200)=>$(id)?String($(id).value).trim().slice(0,max):d;
- const wt=s("#st-wt",ST.weeklyTo,500);if(wt&&!wt.split(",").map(x=>x.trim()).filter(Boolean).every(x=>EMAIL_RE.test(x))){toast("Check the weekly summary email addresses.");return}
  const fg=s("#st-fg",ST.finalGrade,10);if(!parseGrade(fg)){toast("The final grade does not look right. Use something like XII or 12.");return}
  const b1=n("#st-bb",ST.badgeBronze,1),b2=n("#st-bs",ST.badgeSilver,1),b3=n("#st-bg",ST.badgeGold,1);if(!(b1<b2&&b2<b3)){toast("Badges must go up: bronze less than silver, less than gold.");return}
  const wdb=$$("[data-wd]"),wk=wdb.length?wdb.filter(x=>x.checked).map(x=>+x.dataset.wd):(ST.weekend||[]);if(wk.length>=7){toast("At least one day of the week must be a school day.");return}
  let hols=ST.holidays||[];if(holEdit){hols=holEdit.map(h=>({from:String(h.from||""),to:String(h.to||h.from||""),name:String(h.name||"").trim().slice(0,60)})).filter(h=>h.from||h.to||h.name);if(hols.some(h=>!/^\d{4}-\d{2}-\d{2}$/.test(h.from)||!/^\d{4}-\d{2}-\d{2}$/.test(h.to)||h.to<h.from)){toast("Check the holiday dates: each needs a first day, and the last day can't be before it.",true);return}hols.sort((a,b)=>a.from.localeCompare(b.from))}
  const rf=s("#st-rf",ST.ramadanFrom||"",10),rt=s("#st-rt",ST.ramadanTo||"",10);if((rf||rt)&&!(/^\d{4}-\d{2}-\d{2}$/.test(rf)&&/^\d{4}-\d{2}-\d{2}$/.test(rt)&&rt>=rf)){toast("Enter both Ramadan dates, with the end on or after the start.",true);return}
  const A={maxLoans:n("#st-ml",ST.maxLoans,0,50),maxLoansStaff:n("#st-ms",ST.maxLoansStaff,0,50),loanDays:n("#st-ld",ST.loanDays,1,365),maxRenewals:n("#st-mr",ST.maxRenewals,0,10),renewDays:n("#st-rn",ST.renewDays,1,365),remindDays:n("#st-rd",ST.remindDays,0,30),
-  autoEmail:c("#st-auto",ST.autoEmail),serverSends:c("#st-srv",ST.serverSends),overdueAfter:n("#st-oa",ST.overdueAfter,0,60),weeklyOn:c("#st-wk",ST.weeklyOn),idleMinutes:n("#st-idle",ST.idleMinutes,0,240),hideNamesFromViewer:c("#st-hide",ST.hideNamesFromViewer),showReadersOnKiosk:c("#st-kr",ST.showReadersOnKiosk),
-  yearStartMonth:n("#st-ys",ST.yearStartMonth,1,12),badgeBronze:b1,badgeSilver:b2,badgeGold:b3,finalGrade:normGrade(fg),weekend:wk,holidays:hols,onTimeGoal:n("#st-goal",ST.onTimeGoal,50,100),accPrefix:s("#st-accp",ST.accPrefix,10).toUpperCase().replace(/[^A-Z0-9\-\/]/g,""),publicCatalog:c("#st-pub",ST.publicCatalog),seasonal:c("#st-sea",ST.seasonal!==false),ramadanFrom:rf,ramadanTo:rt};
- const E={ejService:s("#st-es",ST.ejService,100),ejTemplate:s("#st-et",ST.ejTemplate,100),ejKey:s("#st-ek",ST.ejKey,100),tplRemind:s("#st-tr",ST.tplRemind,1000)||TPL_REMIND,tplOverdue:s("#st-to",ST.tplOverdue,1000)||TPL_OVERDUE,weeklyTo:wt};
+  autoEmail:c("#st-auto",ST.autoEmail),serverSends:c("#st-srv",ST.serverSends),overdueAfter:n("#st-oa",ST.overdueAfter,0,60),idleMinutes:n("#st-idle",ST.idleMinutes,0,240),hideNamesFromViewer:c("#st-hide",ST.hideNamesFromViewer),showReadersOnKiosk:c("#st-kr",ST.showReadersOnKiosk),
+  yearStartMonth:n("#st-ys",ST.yearStartMonth,1,12),badgeBronze:b1,badgeSilver:b2,badgeGold:b3,finalGrade:normGrade(fg),weekend:wk,holidays:hols,onTimeGoal:n("#st-goal",ST.onTimeGoal,50,100),accPrefix:s("#st-accp",ST.accPrefix,10).toUpperCase().replace(/[^A-Z0-9\-\/]/g,""),seasonal:c("#st-sea",ST.seasonal!==false),ramadanFrom:rf,ramadanTo:rt};
+ const E={ejService:s("#st-es",ST.ejService,100),ejTemplate:s("#st-et",ST.ejTemplate,100),ejKey:s("#st-ek",ST.ejKey,100),tplRemind:s("#st-tr",ST.tplRemind,1000)||TPL_REMIND,tplOverdue:s("#st-to",ST.tplOverdue,1000)||TPL_OVERDUE};
  Promise.all([setDoc(doc(db,"settings","app"),A),setDoc(doc(db,"settings","email"),E)]).then(()=>{holEdit=null;addLog({type:"settings",note:STABS[sTab]});toast("Settings saved.")}).catch(fail)}
 
 /* ================= EMAIL: REMINDERS, OVERDUE NOTICES, WEEKLY SUMMARY ================= */
 let autoT=null,remBusy=false;
-const schedAuto=()=>{if(!canEdit()||limitedMode||!ST.autoEmail||ST.serverSends)return;clearTimeout(autoT);autoT=setTimeout(()=>{sendReminders(false).then(()=>{if(ST.weeklyOn)sendWeekly(false)})},5000)};
+const schedAuto=()=>{if(!canEdit()||limitedMode||!ST.autoEmail||ST.serverSends)return;clearTimeout(autoT);autoT=setTimeout(()=>{sendReminders(false)},5000)};
 async function emailjs(params){const r=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:ST.ejService,template_id:ST.ejTemplate,user_id:ST.ejKey,template_params:params})});if(!r.ok)throw new Error("EmailJS said "+r.status)}
 /* Claims a loan's reminder field in a transaction, so two computers can't send the same email. */
 async function claim(b,field){const ref=doc(db,"books",b.id),l=b.loan,same=c=>c&&c.loan&&c.loan.sid===l.sid&&c.loan.date===l.date;let ok=false;
@@ -1901,16 +1876,6 @@ async function sendReminders(manual){if(!canEdit())return;if(!ST.ejService||!ST.
    catch(e){await Promise.all(undo.map(u=>u()))}}}
  finally{remBusy=false}
  if(manual)toast(n?plural(n,"email")+" sent.":"No reminders to send right now.")}
-async function sendWeekly(manual){if(!canEdit())return;const to=String(ST.weeklyTo||"").split(",").map(x=>x.trim()).filter(x=>EMAIL_RE.test(x));
- if(!to.length){if(manual)toast("Add the librarian's email address under Weekly summary first.");return}if(!ST.ejService||!ST.ejTemplate||!ST.ejKey){if(manual)toast("Fill in the EmailJS settings and save first.");return}
- const ref=doc(db,"meta","weekly");let ok=false,prev=0;
- try{await runTransaction(db,async t=>{ok=false;const s=await t.get(ref);prev=s.exists()?num(s.data().lastSent):0;if(!manual&&Date.now()-prev<6.5*day)return;t.set(ref,{lastSent:Date.now(),by:auth.currentUser?.email||""});ok=true})}catch(e){if(manual)fail(e);return}
- if(!ok)return;
- const late=S.books.filter(isLate),by={};late.forEach(b=>{const s=stu(b.loan.sid),g=gKey(gr(s));(by[g]=by[g]||[]).push(`  • ${b.title} — ${s?.name||"Unknown"}${s?.adm?" (GR "+s.adm+")":""}, due ${fmt(b.loan.due)}, ${plural(Math.ceil((Date.now()-b.loan.due)/day),"day")} late`)});
- const body=late.length?`Overdue books on ${fmtL(Date.now())}: ${late.length}\n\n`+Object.keys(by).sort(byGrade).map(g=>`Grade ${g}\n${by[g].join("\n")}`).join("\n\n")+`\n\nOn loan: ${S.books.filter(b=>b.loan).length}. Loans this month: ${num(S.stats[mKey(Date.now())]?.loans)}.`:`Nothing is overdue on ${fmtL(Date.now())}. On loan: ${S.books.filter(b=>b.loan).length}.`;
- let sent=0;for(const addr of to){try{await emailjs({to_email:addr,to_name:"Librarian",book_title:"Weekly overdue summary",due_date:fmtL(Date.now()),message:body});sent++}catch(e){}}
- if(sent){addLog({type:"weekly",note:plural(late.length,"overdue book")+" · sent to "+to.join(", ")});if(manual)toast("Weekly summary sent.")}
- else{try{await setDoc(ref,{lastSent:prev})}catch(e){}if(manual)toast("Could not send the summary. Check the EmailJS settings.")}}
 
 /* ================= DATA: BACKUP, NEW SCHOOL YEAR, REBUILD STATISTICS ================= */
 async function backupAll(){toast("Preparing the backup…");const out={app:"IPHS Library",version:APP.version,project:firebaseConfig.projectId,exportedAt:new Date().toISOString(),exportedBy:auth.currentUser.email};
@@ -2069,12 +2034,6 @@ async function classCode(v){v=String(v||"").trim();if(!v||desk.busy)return;const
  finally{desk.busy=false;render();setTimeout(()=>$("#dk-cq")?.focus(),40)}}
 
 /* ================= ONLINE CATALOGUE (no sign-in, ?catalog) ================= */
-const PUB=new URLSearchParams(location.search).has("catalog");
-const pubLink=()=>location.origin+location.pathname+"?catalog";
-function startPublic(){me={role:"public",name:"Visitor"};limitedMode=true;S.ready={};showView("app");applyRole();
- $("#out").onclick=()=>{location.href=location.pathname};render();
- unsubs=[onSnapshot(collection(db,"catalog"),r=>{S.books=r.docs.map(d=>fromCat(d.data())).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));S.ready.books=true;render()},()=>{S.ready.books=true;$("#main").innerHTML=emptyBox("book","The online catalogue is not available","The library has not switched it on, or the connection failed. Ask the librarian.")})]}
-
 /* ================= CTRL+K SEARCH ================= */
 let KR=[],KI=0;
 function cmdItems(qs){const ql=qs.trim().toLowerCase(),m=t=>!ql||t.toLowerCase().includes(ql),out=[];
@@ -2093,12 +2052,7 @@ function cmdGo(i){const x=KR[i];if(!x)return;$("#kdlg").close();x.go()}
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const k=$("#kdlg");k.open?k.close():cmdOpen()}});
 $("#cmdBtn").addEventListener("click",()=>cmdOpen());
 
-/* ================= KIOSK ATTRACT MODE (slideshow when nobody is using it) ================= */
-let attractT=null,attractI=0;
-function showAttract(){const pool=[...new Map(S.books.filter(b=>img(b.cover)).map(b=>[root(b),b])).values()].slice(0,15);if(pool.length<3)return;const a=$("#attract");a.classList.remove("hide");
- const step=()=>{const b=pool[attractI++%pool.length];a.innerHTML=`<div class="attr-in"><img src="${img(b.cover)}" alt=""><div><div class="wd">New in the library</div><h2>${esc(b.title)}</h2><p>${esc(b.author||"")}</p><div class="attr-cta">${ico("search")}Touch anywhere to find your next book</div></div></div>`};step();clearInterval(attractT);attractT=setInterval(step,6000)}
-function hideAttract(){const a=$("#attract");if(a.classList.contains("hide"))return;a.classList.add("hide");clearInterval(attractT);attractT=null}
-$("#attract").addEventListener("pointerdown",()=>{hideAttract();touch()});
+
 
 /* ================= 2.2 VISUALS ================= */
 const spark=(vals,w=120,h=28)=>{if(!vals.length||vals.every(v=>!v))return`<svg class="spark" viewBox="0 0 ${w} ${h}" height="${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${h-3}" y2="${h-3}" class="gl"/></svg>`;const mx=Math.max(...vals,1),st=w/Math.max(1,vals.length-1),pts=vals.map((v,i)=>[i*st,h-3-(v/mx)*(h-8)]);
@@ -2167,11 +2121,6 @@ const avHtml=(s,extra="")=>s&&AVS[s.avatar]?`<span class="av avi" ${extra} aria-
 const avPicker=(cur,name="av")=>`<div class="avgrid" role="radiogroup" aria-label="Avatar">${Object.entries(AVS).map(([k,a])=>`<button type="button" data-avk="${k}" data-avn="${name}" aria-pressed="${cur===k}" aria-label="${a.n}" title="${a.n}">${avatarSvg(k)}</button>`).join("")}</div>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-avk]");if(!b)return;$$(`[data-avn="${b.dataset.avn}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b))});
 const pickedAv=name=>$(`[data-avn="${name}"][aria-pressed="true"]`)?.dataset.avk||"";
-/* the kiosk lets a student choose their own avatar with their GR No. (the rules only allow changing the avatar) */
-function avatarDlg(){open(`<h2>Choose your avatar</h2><p class="note" style="margin-top:0">It appears next to your name on the leaderboards instead of your initials.</p><label for="ka-id">Your GR No.</label><input id="ka-id" inputmode="numeric" maxlength="30" autocomplete="off">${avPicker("","kav")}<div class="row"><button class="b alt" data-close>Cancel</button><button class="b" data-x="ok">Save my avatar</button></div>`);
- dlg.onclick=async e=>{if(e.target.dataset.close!==undefined)return closeDlg();if(!e.target.closest('[data-x="ok"]'))return;const adm=normId($("#ka-id").value),k=pickedAv("kav");
-  if(!adm||!/^[A-Z0-9\-\/]{1,30}$/.test(adm)){toast("Enter your GR No.");return}if(!AVS[k]){toast("Choose an avatar first.");return}
-  try{await updateDoc(doc(db,"students",encodeURIComponent(adm)),{avatar:k});closeDlg();toast("Saved! Your avatar will show on the leaderboards.");confetti(false)}catch(er){toast(er.code==="permission-denied"||er.code==="not-found"?"That GR No. was not found. Check it and try again.":"Could not save: "+(er.code||er.message))}}}
 
 /* ----- sound cues at the desk (per device, can be switched off) ----- */
 let actx=null;const soundOn=()=>{try{return localStorage.getItem("lib-sound")!=="off"}catch(e){return true}};
@@ -2212,9 +2161,6 @@ function todayHtml(){const t0=new Date();t0.setHours(0,0,0,0);const ev=S.logs.fi
  return`<div class="tline" role="img" aria-label="Today: ${plural(ev.filter(l=>l.type==="lend").length,"loan")} and ${plural(ev.filter(l=>l.type==="return").length,"return")}">${cl}<div class="ax"></div>${Array.from({length:h1-h0+1},(_,i)=>`<span class="hr" style="left:${pos(h0+i)}">${String(h0+i).padStart(2,"0")}:00</span>`).join("")}
  ${ev.map(l=>{const d=new Date(l.at),h=d.getHours()+d.getMinutes()/60;return`<span class="ev ${l.type==="lend"?"l":"r"}${l.type==="return"&&l.late?" late":""}" style="left:${pos(h)}" title="${esc(d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+" · "+(l.type==="lend"?"Lent":"Returned")+" “"+(l.bt||"")+"”"+(l.sn?" · "+l.sn:""))}"></span>`}).join("")}
  ${nh>=h0&&nh<=h1?`<span class="now" style="left:${pos(nh)}"><span>Now</span></span>`:""}</div><div class="tleg"><span><i style="background:var(--s1)"></i>Lent</span><span><i style="background:#1baf7a"></i>Returned</span><span><i style="background:var(--crit)"></i>Returned late</span>${ev.length?"":`<span>· Nothing yet today</span>`}</div>`}
-function tickerHtml(){const L=S.logs.filter(l=>["lend","return","renew","book_add","hold_add"].includes(l.type)).slice(0,10);if(!L.length)return"";
- const line=l=>{const s=stu(l.sid),g=gr(s);return`<span>${g?`<b>${esc(g)}</b> · `:""}${esc(shortName(l.sn||"Someone"))} ${l.type==="lend"?"borrowed":l.type==="return"?"returned":l.type==="renew"?"renewed":l.type==="hold_add"?"reserved":"added"} “${esc(l.bt||"")}” <span style="opacity:.6">${ago(num(l.at))}</span></span>`};
- const h=L.map(line).join("");return`<div class="ticker" aria-label="Recent activity"><div class="tk">${h}<span aria-hidden="true" style="display:contents">${h}</span></div></div>`}
 
 /* ----- analytics: reading across the school (grade tiles) ----- */
 function schoolMapHtml(){const months=rangeMonths(),loans=sumMap(months,"byGrade"),grades=[...new Set(active().map(s=>normGrade(gr(s))).filter(Boolean))].sort(byGrade);if(!grades.length)return"";
@@ -2265,20 +2211,6 @@ async function loadJourney(id){const box=$("#bj");if(!box)return;const b=S.books
   el.innerHTML=items.length?`<ul class="tl">${items.slice(-40).join("")}</ul><div class="note">${plural(L.filter(l=>l.type==="lend").length,"loan")} in total.</div>`:'<div class="note">Not borrowed yet.</div>'}
  catch(e){const el=$("#bj");if(el)el.innerHTML='<div class="note">Could not load the history.</div>'}}
 
-/* ----- colour search: each cover's main colour, worked out on library computers ----- */
-let ccRun=false,ccAuto=false;
-const hexOf=(r,g,b)=>"#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
-const hsl=hex=>{const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return{h,s,l}};
-function coverColour(src){return new Promise(ok=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{try{const c=document.createElement("canvas");c.width=24;c.height=36;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,24,36);const p=x.getImageData(0,0,24,36).data;let R=0,G=0,B=0,W=0;
- for(let k=0;k<p.length;k+=4){const r=p[k],g=p[k+1],b=p[k+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),w=.15+(mx-mn)/255;R+=r*w;G+=g*w;B+=b*w;W+=w}ok(W?hexOf(R/W,G/W,B/W):"")}catch(e){ok(null)}};i.onerror=()=>ok(null);i.src=src;setTimeout(()=>ok(null),8000)})}
-async function fillColours(manual){if(ccRun||!canEdit()||limitedMode)return;ccRun=true;let n=0;
- try{const todo=S.books.filter(b=>img(b.cover)&&!b.cc&&(manual||!b.ccTried)).slice(0,manual?600:60);if(manual&&!todo.length){toast("Every cover has its colour already.");return}
-  for(const b of todo){const c=await coverColour(b.cover);try{await updateDoc(doc(db,"books",b.id),c?{cc:c,ccTried:Date.now()}:{ccTried:Date.now()});if(c)n++}catch(e){}if(manual&&n%10===0)toast(`Working out cover colours… ${n}`)}}
- finally{ccRun=false}if(manual)toast(n?plural(n,"cover colour")+" saved.":"No colours could be read (some cover websites don't allow it).",true)}
-const SWATCH=[["Red","#d63a3a",0],["Orange","#eb7a2a",28],["Yellow","#efc21d",52],["Green","#2f9e4f",125],["Teal","#159a96",178],["Blue","#2a6fd6",218],["Purple","#7a4fc0",272],["Pink","#e46aa0",328],["Dark","#1f2430",-1],["Light","#efe9dc",-2]];
-function colourMatch(b,i){if(!b.cc)return false;const{h,s,l}=hsl(b.cc),sw=SWATCH[i];if(sw[2]===-1)return l<.24;if(sw[2]===-2)return l>.74&&s<.45;if(s<.22||l<.16||l>.86)return false;const d=Math.min(Math.abs(h-sw[2]),360-Math.abs(h-sw[2]));return d<=24}
-let kc=-1;
-
 /* ----- reader card: medals and reading passport ----- */
 const MEDAL=(fill,ribbon,glyph)=>`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M17 2h8l4 14h-8zM29 2h8l-4 14h-8z" fill="${ribbon}"/><circle cx="27" cy="33" r="18" fill="${fill}" stroke="#fff" stroke-width="2"/><circle cx="27" cy="33" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${glyph}</svg>`;
 const STAR_G=`<path d="M27 24l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2-4.5-4.4 6.2-.9z" fill="#fff"/>`;
@@ -2317,7 +2249,6 @@ $("#bnMore").addEventListener("click",()=>document.body.classList.add("side-open
 /* ================= START ================= */
 try{const f=sessionStorage.getItem("lib-flash");if(f){$("#lerr").textContent=f;sessionStorage.removeItem("lib-flash")}}catch(e){}
 if(!configured){showView("login");$("#lerr").textContent="Firebase is not set up yet. Paste your Firebase settings into the marked section at the top of the script in this file."}
-else if(PUB){startPublic()}
 else{bindLogin();onAuthStateChanged(auth,u=>{onUser(u).catch(e=>{console.error(e);$("#lerr").textContent="Something went wrong: "+(e.code||e.message);showView("login")})})}
 
 
